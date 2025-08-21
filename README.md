@@ -4,7 +4,13 @@ This repository contains the code to reproduce the results from the Birth Defect
 
 ### Table of Contents for Major Analyses
 
-#### HELLO
+#### Processing of raw nanopore sequencing data
+
+This analysis processes raw nanopore sequencing data into bam files that are suitable for downstream analysis. This analysis is required for all downstream analysis. 
+
+Please refer to the "nanopore_processing" folder. 
+
+#### Processing of raw nanopore sequencing data
 
 ### Issues
 
