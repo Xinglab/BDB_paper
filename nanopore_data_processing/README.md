@@ -6,9 +6,9 @@ This analysis processes raw nanopore sequencing data into bam files. This analys
 
 **Tools:**
 
-* dorado (https://github.com/nanoporetech/dorado)
-* minimap2 (https://github.com/lh3/minimap2)
-* samtools (https://www.htslib.org/)
+* [dorado](https://github.com/nanoporetech/dorado)
+* [minimap2](https://github.com/lh3/minimap2)
+* [samtools](https://www.htslib.org/)
 
 ## Steps:
 

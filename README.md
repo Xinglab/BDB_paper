@@ -8,7 +8,9 @@ lrRNA-seq = long-read RNA-sequencing
 
 ## Analyses not present in this repository
 
-We assume that VCF files for cohort-level DNA sequencing data is present. There are numerous established pipelines for variant calling on DNA sequencing data. One example includes the GATK HaplotypeCaller pipeline (https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels), which we used to get our DNA variant calls.
+We assume that VCF files for cohort-level DNA sequencing data is present. There are numerous established pipelines for variant calling on DNA sequencing data. One example includes the [GATK HaplotypeCaller pipeline](https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels), which we used to get our DNA variant calls.
+
+We assume that you have one VCF file per sample. 
 
 ## Table of Contents for Major Analyses
 
@@ -20,9 +22,9 @@ Please refer to the [nanopore_data_processing](https://github.com/Xinglab/BDB_pa
 
 ### 2. DNA to RNA sample consistency validation
 
-This analysis checks the agreement between variants called from lrRNA-seq and genome sequencing. 
+This analysis checks the agreement between variants called from lrRNA-seq and genome sequencing. This ensures that no sample swaps occured during processing of the samples.
 
-Please refer to the "espresso" folder for full details.
+Please refer to the [dna_rna_check](https://github.com/Xinglab/BDB_paper/tree/main/dna_rna_check) folder for full details.
 
 ### 3. Full-length transcript discovery and quantification with ESPRESSO
 
@@ -30,6 +32,22 @@ This analysis discovers and quantifies full-length transcript isoforms using our
 
 Please refer to the "espresso" folder for full details.
 
-### Issues
+## Issues
 
 For questions and concerns feel free to open an issue in this repository. We will get back to you as soon as possible. 
+
+## Citation
+
+If you use any of our code/methods/analysis in your work, please cite: [INSERT PAPER LINK HERE]
+
+## License
+
+MIT License
+
+Copyright (c) 2025 Children's Hospital of Philadelphia.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
