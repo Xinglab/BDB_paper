@@ -16,9 +16,7 @@ We assume that VCF files for cohort-level DNA sequencing data is present. There 
 
 This analysis processes raw nanopore sequencing data into bam files. This analysis is required for all downstream analyses.
 
-Please refer to the [nanopore_data_processing] (https://github.com/Xinglab/BDB_paper/tree/main/nanopore_data_processing) folder for full details. 
-
-[This is an external link to genome.gov](https://www.genome.gov/)
+Please refer to the [nanopore_data_processing](https://github.com/Xinglab/BDB_paper/tree/main/nanopore_data_processing) folder for full details. 
 
 ### 2. DNA to RNA sample consistency validation
 
