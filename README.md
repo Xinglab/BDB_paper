@@ -6,6 +6,10 @@ This repository contains the code to reproduce the results from the Birth Defect
 
 lrRNA-seq = long-read RNA-sequencing
 
+## Reference files used
+
+Our paper uses [hg38](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/seqs_for_alignment_pipelines.ucsc_ids/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna.gz) as the human genome reference and [GENCODE v44 primary assembly comprehensive gene annotations](https://www.gencodegenes.org/human/release_44.html). Feel free to swap these out for reference files you are interested in using. 
+
 ## Analyses not present in this repository
 
 We assume that VCF files for cohort-level DNA sequencing data is present. There are numerous established pipelines for variant calling on DNA sequencing data. One example includes the [GATK HaplotypeCaller pipeline](https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels), which we used to get our DNA variant calls.
@@ -28,9 +32,9 @@ Please refer to the [dna_rna_check](https://github.com/Xinglab/BDB_paper/tree/ma
 
 ### 3. Full-length transcript discovery and quantification with ESPRESSO
 
-This analysis discovers and quantifies full-length transcript isoforms using our lab's ESPRESSO tool. This analysis is required for all downstream analysis.
+This analysis discovers and quantifies full-length transcript isoforms using our lab's [ESPRESSO](https://github.com/Xinglab/espresso) tool. This analysis is required for all downstream analysis.
 
-Please refer to the "espresso" folder for full details.
+Please refer to the [espresso](https://github.com/Xinglab/BDB_paper/tree/main/espresso) folder for full details.
 
 ## Issues
 

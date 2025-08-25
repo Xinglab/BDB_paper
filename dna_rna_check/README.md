@@ -13,8 +13,8 @@ This analysis checks the agreement between variants called from lrRNA-seq and ge
 
 ## Scripts (included in this folder)
 
-* find_common_variants_rna_dna.py
-* check_rna_dna_match.py
+* [find_common_variants_rna_dna.py](https://github.com/Xinglab/BDB_paper/blob/main/dna_rna_check/find_common_variants_rna_dna.py)
+* [check_rna_dna_match.py](https://github.com/Xinglab/BDB_paper/blob/main/dna_rna_check/check_rna_dna_match.py)
 
 ## Steps:
 
