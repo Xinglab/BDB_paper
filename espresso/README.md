@@ -25,11 +25,11 @@ This analysis discovers and quantifies full-length transcript isoforms using our
 
 **1. Run first-pass ESPRESSO run**
 
-Please refer to the [ESPRESSO user manual](https://github.com/Xinglab/espresso) for detailed usage information. In this first run, we run ESPRESSO will default settings.
+Please refer to the [ESPRESSO user manual](https://github.com/Xinglab/espresso) for detailed usage information. In this first run, we run ESPRESSO with default settings.
 
 **2. Extract all ESPRESSO novel transcripts from first-pass ESPRESSO run**
 
-Run the script ```get_novel_transcripts.py``` to extract all ESPRESSO novel transcripts from first-pass ESPRESSO run
+Run the script ```get_novel_transcripts.py``` to extract all ESPRESSO novel transcripts from the first-pass ESPRESSO run
 
 Here is the usage of this python script:
 ```
@@ -47,7 +47,7 @@ options:
 
 **3. Filter for high-confidence novel transcripts with SQUANTI3**
 
-Run SQUANTI3 to filter for transcripts that have 5' and 3' evidence. Please refer to the (SQUANTI3 documentation](https://github.com/ConesaLab/SQANTI3) for detailed usage instructions. The command we used was:
+Run SQUANTI3 to filter for transcripts that have 5' and 3' evidence. Please refer to the [SQUANTI3 documentation](https://github.com/ConesaLab/SQANTI3) for detailed usage instructions. The command we used was:
 
 ```python sqanti3_qc.py $gtf_path $annotation $genome --CAGE_peak $cage_peak --polyA_motif_list $polya -d $outdir -o $prefix --cpus $threads --report pdf```
 

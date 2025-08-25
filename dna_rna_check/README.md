@@ -47,7 +47,7 @@ options:
 
 **3. Find matching pairs of RNA and DNA samples**
 
-Run ```check_rna_dna_match.py``` on the results from step 2 to find, for each RNA sample, the best matching DNA sample (the one with the most overlapping variants). You can then check for any mismatches
+Run ```check_rna_dna_match.py``` on the results from step 2 to find, for each RNA sample, the best matching DNA sample (the one with the most overlapping variants). You can then check for any mismatches.
 
 ```
 usage: check_rna_dna_match.py [-h] -d /path/to/directory/with/find_common_variants_rna_dna.py/output/files
