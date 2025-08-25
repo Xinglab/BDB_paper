@@ -18,6 +18,8 @@ This analysis processes raw nanopore sequencing data into bam files. This analys
 
 Please refer to the [nanopore_data_processing] (https://github.com/Xinglab/BDB_paper/tree/main/nanopore_data_processing) folder for full details. 
 
+[This is an external link to genome.gov](https://www.genome.gov/)
+
 ### 2. DNA to RNA sample consistency validation
 
 This analysis checks the agreement between variants called from lrRNA-seq and genome sequencing. 
