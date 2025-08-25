@@ -11,6 +11,11 @@ This analysis checks the agreement between variants called from lrRNA-seq and ge
 * Python
     * [tqdm](https://github.com/tqdm/tqdm)
 
+## Scripts (included in this folder)
+
+* find_common_variants_rna_dna.py
+* check_rna_dna_match.py
+
 ## Steps:
 
 **1. Call variants on lrRNA-seq data with longcallR**
@@ -47,7 +52,7 @@ Run ```check_rna_dna_match.py``` on the results from step 2 to find, for each RN
 ```
 usage: check_rna_dna_match.py [-h] -d /path/to/directory/with/find_common_variants_rna_dna.py/output/files
 
-Finds the best match WGS sample for a long read RNA seq sample using the output of find_common_variants_rna_dna.py. Prints the best matching DNA sample for each RNA sample
+Finds the best match WGS sample for a long read RNA seq sample using the output of find_common_variants_rna_dna.py. Prints the best matching DNA sample for each RNA sample.
 
 options:
   -h, --help            show this help message and exit
