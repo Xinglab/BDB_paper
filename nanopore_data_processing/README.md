@@ -18,7 +18,7 @@ Use dorado to demultiplex and basecall your raw nanopore sequencing data as appl
 
 **2. Map basecalled reads to reference genome with minimap2**
 
-We use minimap2 to map long-read RNA-seq reads to the hg38 reference genome. Specifically, we use the following command:
+We use minimap2 to map lrRNA-seq reads to the hg38 reference genome. Specifically, we use the following command:
 
 ```minimap2 -ax splice --secondary=no --junct_bed junctions.bed hg38.fasta ***BASECALLED SAMPLE FASTQ FILE*** -o ***OUTPUT SAM FILE***```
 
@@ -33,6 +33,7 @@ where ```anno.gff``` is the GENCODE gff file. In our analysis, we used the GENCO
 Lastly, for each sam file output by minimap2 in the previous step, run the following commands to convert it to a sorted and index bam file for downstream analysis
 
 ```samtools sort -o ***BAM FILE*** ***SAM FILE***```
+
 ```samtools index ***BAM FILE***```
 
 After the end of this analysis, you should have one bam file and one bam index file for each sample in your cohort. These files will be used in downstream analysis.
