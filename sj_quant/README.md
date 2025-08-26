@@ -1,6 +1,6 @@
 # Quantification of Splice Junction Usage
 
-Almost all the splicing analysis in this paper operates at the splice junction level, and this step discovers and quantifies all splice junctions used in lrRNA-seq data from a cohort of individuals. See our paper methods for more details about how splice junction usage is quantified. This analysis is required for all downstream analysis.
+This step discovers and quantifies the usage of all splice junctions in a lrRNA-seq cohort. A large majority of the splicing analysis in this paper utilizes these splice junction usage estimates. See our paper methods for more details about how splice junction usage is quantified. This analysis is required for all downstream analysis.
 
 ## Dependencies
 
