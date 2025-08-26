@@ -42,7 +42,7 @@ Please refer to the [sj_quant](https://github.com/Xinglab/BDB_paper/tree/main/sj
 
 ### 5. Preprocess genome sequencing data
 
-This analysis preprocesses genome sequencing data (in our case, whole genome sequencing data) in prepare it for downstream analyses. This analysis is required for all downstream analysis.
+This analysis preprocesses genome sequencing data (in our case, whole genome sequencing data) to prepare it for downstream analyses. This analysis is required for all downstream analysis.
 
 Please refer to the [preprocess_genome_sequencing](https://github.com/Xinglab/BDB_paper/tree/main/preprocess_genome_sequencing) folder for full details.
 
