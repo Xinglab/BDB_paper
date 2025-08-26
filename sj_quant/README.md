@@ -18,6 +18,7 @@ This step discovers and quantifies the usage of all splice junctions in a lrRNA-
 * [get_sample_splice_junctions.py](https://github.com/Xinglab/BDB_paper/blob/main/espresso/get_sample_splice_junctions.py)
 * [quantify_splice_junctions.py](https://github.com/Xinglab/BDB_paper/blob/main/espresso/quantify_splice_junctions.py)
 * [quantify_splice_junction_usage.py](https://github.com/Xinglab/BDB_paper/blob/main/espresso/quantify_splice_junction_usage.py)
+* [quantify_splice_junction_usage.beta_binomial.py](https://github.com/Xinglab/BDB_paper/blob/main/espresso/quantify_splice_junction_usage.beta_binomial.py)
 
 ## Steps:
 
