@@ -14,7 +14,7 @@ Our paper uses [hg38](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/G
 
 We assume that VCF files for cohort-level DNA sequencing data is present. There are numerous established pipelines for variant calling on DNA sequencing data. One example includes the [GATK HaplotypeCaller pipeline](https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels), which we used to get our DNA variant calls.
 
-## Table of Contents for Major Analyses
+## Table of contents for major analyses
 
 ### 1. Processing raw nanopore sequencing data
 
@@ -34,11 +34,17 @@ This analysis discovers and quantifies full-length transcript isoforms using our
 
 Please refer to the [espresso](https://github.com/Xinglab/BDB_paper/tree/main/espresso) folder for full details.
 
-### 4. Quantification of Splice Junction Usage
+### 4. Quantification of splice junction usage
 
-This step discovers and quantifies the usage of all splice junctions in a lrRNA-seq cohort. A large majority of the splicing analysis in this paper utilizes these splice junction usage estimates. See our paper methods for more details about how splice junction usage is quantified. This analysis is required for all downstream analysis.
+This analysis discovers and quantifies the usage of all splice junctions in a lrRNA-seq cohort. A large majority of the splicing analysis in this paper utilizes these splice junction usage estimates. See our paper methods for more details about how splice junction usage is quantified. This analysis is required for all downstream analysis.
 
 Please refer to the [sj_quant](https://github.com/Xinglab/BDB_paper/tree/main/sj_quant) folder for full details.
+
+### 5. Preprocess genome sequencing data
+
+This analysis preprocesses genome sequencing data (in our case, whole genome sequencing data) in prepare it for downstream analyses. This analysis is required for all downstream analysis.
+
+Please refer to the [preprocess_genome_sequencing](https://github.com/Xinglab/BDB_paper/tree/main/preprocess_genome_sequencing) folder for full details.
 
 ## Issues
 
