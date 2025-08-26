@@ -50,7 +50,7 @@ Then, aggregate all discovered splice junctions into a single cohort-level file.
 
 **2. Quantify reads relevant to each splice junction across the cohort**
 
-Using the list from the first step, we now quantify the relevant read types for each splice junction for each individual of our cohort. To do so, run the script ```quantify_splice_junctions.py``` on each individual's lrRNA-seq bam file.
+Using the list of splice junctions from the previous step, we now quantify the relevant read types for each splice junction for each individual of our cohort. To do so, run the script ```quantify_splice_junctions.py``` on each individual's lrRNA-seq bam file.
 
 Here is the usage of this python script:
 ```
