@@ -17,8 +17,8 @@ This step discovers and quantifies the usage of all splice junctions in a lrRNA-
 
 * [get_sample_splice_junctions.py](https://github.com/Xinglab/BDB_paper/blob/main/espresso/get_sample_splice_junctions.py)
 * [quantify_splice_junctions.py](https://github.com/Xinglab/BDB_paper/blob/main/espresso/quantify_splice_junctions.py)
-* [quantify_splice_junction_usage.py](https://github.com/Xinglab/BDB_paper/blob/main/espresso/quantify_splice_junction_usage.py)
-* [quantify_splice_junction_usage.beta_binomial.py](https://github.com/Xinglab/BDB_paper/blob/main/espresso/quantify_splice_junction_usage.beta_binomial.py)
+* [quantify_splice_junction_usage.proportions.py](https://github.com/Xinglab/BDB_paper/blob/main/espresso/quantify_splice_junction_usage.proportions.py)
+* [quantify_splice_junction_usage.counts.py](https://github.com/Xinglab/BDB_paper/blob/main/espresso/quantify_splice_junction_usage.counts.py)
 
 ## Steps:
 
@@ -76,11 +76,11 @@ options:
 
 The previous step gives us the data we need to quantify splice junction usage of all splice junctions in our cohort. In our paper, the sjQTL analysis uses splice junction usage proportions, whereas the allele-specific splicing and genetic disease diagnosis analyses operate on the readcount level (see paper methods for more details). Because these two ways of quantifying splice junction usage are different, we provide seperate scripts to calculate them. 
 
-To calculate splice junction usage proportions used in the sjQTL analysis, run the script ```quantify_splice_junction_usage.py```
+To calculate splice junction usage proportions used in the sjQTL analysis, run the script ```quantify_splice_junction_usage.proportions.py```
 
 Here is the usage of this python script:
 ```
-usage: quantify_splice_junction_usage.py [-h] -d /path/to/directory/with/splice/junction/quantification/files -o /path/to/output/tsv [-n N]
+usage: quantify_splice_junction_usage.proportions.py [-h] -d /path/to/directory/with/splice/junction/quantification/files -o /path/to/output/tsv [-n N]
 
 Collates the results of splice junction quantification into a splice junction usage matrix and associates each quantifed splice junction to its gene(s).
 
@@ -93,11 +93,11 @@ options:
   -n N                  Minimum number of reads required in the denominator of the splice junction usage calculation (Default: 20)
 ```
 
-To calculate splice junction usage readcounts used in the allele-specific splicing and genetic disease diagnosis analyses, run the script ```quantify_splice_junction_usage.beta_binomial.py```
+To calculate splice junction usage readcounts used in the allele-specific splicing and genetic disease diagnosis analyses, run the script ```quantify_splice_junction_usage.counts.py```
 
 Here is the usage of this python script:
 ```
-usage: quantify_splice_junction_usage.beta_binomial.py [-h] -d /path/to/directory/with/splice/junction/quantification/files -gtf /path/to/GTF/file -o /path/to/output/tsv -sj_to_gene /path/to/output/tsv
+usage: quantify_splice_junction_usage.counts.py [-h] -d /path/to/directory/with/splice/junction/quantification/files -gtf /path/to/GTF/file -o /path/to/output/tsv -sj_to_gene /path/to/output/tsv
 
 Collates the results of splice junction quantification into a splice junction usage matrix and associates each quantifed splice junction to its gene(s).
 
@@ -114,4 +114,4 @@ options:
 
 ```
 
-Note that for some analyses, it may be important to know the genes associated with each splice junction. The ```quantify_splice_junction_usage.beta_binomial.py``` script outputs this information. Note that ```quantify_splice_junction_usage.py``` does not output this information, so if you want it, you need to run ```quantify_splice_junction_usage.beta_binomial.py```.
+Note that for some analyses, it may be important to know the genes associated with each splice junction. The ```quantify_splice_junction_usage.counts.py``` script outputs this information. Note that ```quantify_splice_junction_usage.proportions.py``` does not output this information, so if you want it, you need to run ```quantify_splice_junction_usage.counts.py```.
