@@ -135,7 +135,7 @@ def main():
     parser.add_argument('-i', metavar='/path/to/input/read/alignments/BAM', required=True,
         help='Path to BAM file of input read alignments from your sample. Make sure your BAM is sorted.')
     parser.add_argument('-p', metavar='/path/to/population_splice_junctions/tsv', required=True,
-        help='Path to output file generated from get_population_splice_junctions.py')
+        help='Path to file generated from collating the results of get_sample_splice_junctions.py')
     parser.add_argument('-m', required=True, type=nonnegative(int), 
         help='Minimum MAPQ score for read alignments')
     parser.add_argument('-f', metavar='/path/to/genome/fasta', required=True,

@@ -63,7 +63,7 @@ options:
   -i /path/to/input/read/alignments/BAM
                         Path to BAM file of input read alignments from your sample. Make sure your BAM is sorted.
   -p /path/to/population_splice_junctions/tsv
-                        Path to output file generated from get_population_splice_junctions.py
+                        Path to file generated from collating the results of get_sample_splice_junctions.py
   -m M                  Minimum MAPQ score for read alignments
   -f /path/to/genome/fasta
                         Path to hg38 fasta (must be indexed)
@@ -113,3 +113,5 @@ options:
                         Path to output splice junction to gene(s) tsv file
 
 ```
+
+Note that for some analyses, it may be important to know the genes associated with each splice junction. The ```quantify_splice_junction_usage.beta_binomial.py``` script outputs this information. Note that ```quantify_splice_junction_usage.py``` does not output this information, so if you want it, you need to run ```quantify_splice_junction_usage.beta_binomial.py```.
