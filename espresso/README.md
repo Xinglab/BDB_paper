@@ -13,7 +13,6 @@ This analysis discovers and quantifies full-length transcript isoforms using our
 	* [dplyr](https://dplyr.tidyverse.org/)
 	* [optparse](https://cran.r-project.org/web/packages/optparse/index.html)
 	* [tidyr](https://tidyr.tidyverse.org/)
-
 * [SQUANTI3](https://github.com/ConesaLab/SQANTI3)
 
 ## Scripts (included in this folder)
