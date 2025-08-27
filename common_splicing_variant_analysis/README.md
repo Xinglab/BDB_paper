@@ -62,7 +62,7 @@ NOTE: A file that we refer to as ```***SEX_FILE***``` is needed for some of the 
 
 Calculate these PCs with the following steps:
 
-  **A. Subset to variants that have a minor allele count (MAC) of 5 or more**
+&nbsp;&nbsp;**A. Subset to variants that have a minor allele count (MAC) of 5 or more**
 
   Run:
 
