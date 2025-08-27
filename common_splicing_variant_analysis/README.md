@@ -62,45 +62,45 @@ NOTE: A file that we refer to as ```***SEX_FILE***``` is needed for some of the 
 
 Calculate these PCs with the following steps:
 
-$~~~~$**A. Subset to variants that have a minor allele count (MAC) of 5 or more**
+&nbsp; &nbsp; &nbsp; &nbsp; **A. Subset to variants that have a minor allele count (MAC) of 5 or more**
 
-$~~~~$Run:
+&nbsp; &nbsp; &nbsp; &nbsp; Run:
 
-$~~~~$```bcftools norm -m -any ***COHORT VCF FILE*** | bcftools view -c 5:minor -Oz -o ***COHORT MAC FILTERED OUTPUT VCF FILE***``` 
+&nbsp; &nbsp; &nbsp; &nbsp; ```bcftools norm -m -any ***COHORT VCF FILE*** | bcftools view -c 5:minor -Oz -o ***COHORT MAC FILTERED OUTPUT VCF FILE***``` 
 
-$~~~~$**B. Subset to variants that have a minor allele frequency (MAF) of 0.05 or more**
+&nbsp; &nbsp; &nbsp; &nbsp; **B. Subset to variants that have a minor allele frequency (MAF) of 0.05 or more**
 
-$~~~~$Run:
+&nbsp; &nbsp; &nbsp; &nbsp; Run:
 
-$~~~~$```plink2 --vcf ***VCF FILE FROM PREVIOUS STEP*** --update-sex ***SEX_FILE*** 'col-num=3' --split-par hg38 --set-all-var-ids @:#[hg38]\$r,\$a --new-id-max-allele-len 500 --maf 0.05 --export vcf --out ***COHORT MAF FILTERED OUTPUT VCF FILE***```
+&nbsp; &nbsp; &nbsp; &nbsp; ```plink2 --vcf ***VCF FILE FROM PREVIOUS STEP*** --update-sex ***SEX_FILE*** 'col-num=3' --split-par hg38 --set-all-var-ids @:#[hg38]\$r,\$a --new-id-max-allele-len 500 --maf 0.05 --export vcf --out ***COHORT MAF FILTERED OUTPUT VCF FILE***```
 
-$~~~~$**C. Linkage disequilibrium (LD) pruning**
+&nbsp; &nbsp; &nbsp; &nbsp; **C. Linkage disequilibrium (LD) pruning**
 
-$~~~~$Run:
+&nbsp; &nbsp; &nbsp; &nbsp; Run:
 
-$~~~~$```plink2 --vcf ***VCF FILE FROM PREVIOUS STEP*** --update-sex ***SEX_FILE*** 'col-num=3' --split-par hg38 --indep-pairwise 50 10 0.1 --out ***LD PRUNED OUTPUT VARIANTS FILE***```
+&nbsp; &nbsp; &nbsp; &nbsp; ```plink2 --vcf ***VCF FILE FROM PREVIOUS STEP*** --update-sex ***SEX_FILE*** 'col-num=3' --split-par hg38 --indep-pairwise 50 10 0.1 --out ***LD PRUNED OUTPUT VARIANTS FILE***```
 
-$~~~~$to select a list of variants that are in rough linkage equilibrium with one another. This command will output two files, one that ends in ```*.prune.in``` and one that ends in ```*.prune.out```. The file containing our desired variants is the file that ends in ```*.prune.in```. To select those variants run:
+&nbsp; &nbsp; &nbsp; &nbsp; to select a list of variants that are in rough linkage equilibrium with one another. This command will output two files, one that ends in ```*.prune.in``` and one that ends in ```*.prune.out```. The file containing our desired variants is the file that ends in ```*.prune.in```. To select those variants run:
 
-$~~~~$```plink2 --vcf ***VCF FILE FROM PREVIOUS STEP*** --update-sex ***SEX_FILE*** 'col-num=3' --split-par hg38 --extract *** *.prune.in file*** --export vcf bgz --out ***LD PRUNED OUTPUT VCF FILE***```
+&nbsp; &nbsp; &nbsp; &nbsp; ```plink2 --vcf ***VCF FILE FROM PREVIOUS STEP*** --update-sex ***SEX_FILE*** 'col-num=3' --split-par hg38 --extract *** *.prune.in file*** --export vcf bgz --out ***LD PRUNED OUTPUT VCF FILE***```
 
-$~~~~$**D. Run PCA on the LD pruned vcf file**
+&nbsp; &nbsp; &nbsp; &nbsp; **D. Run PCA on the LD pruned vcf file**
 
-$~~~~$Finally, run 
+&nbsp; &nbsp; &nbsp; &nbsp; Finally, run 
 
-$~~~~$```plink2 --vcf ***VCF FILE FROM PREVIOUS STEP*** --update-sex ***SEX_FILE*** 'col-num=3' --split-par hg38 --pca 10 --out ***PCs OUTPUT FILE***```
+&nbsp; &nbsp; &nbsp; &nbsp; ```plink2 --vcf ***VCF FILE FROM PREVIOUS STEP*** --update-sex ***SEX_FILE*** 'col-num=3' --split-par hg38 --pca 10 --out ***PCs OUTPUT FILE***```
 
-$~~~~$to calculate the PCs for the LD-pruned vcf file. These PCs will be used as covariates in the sjQTL analysis.
+&nbsp; &nbsp; &nbsp; &nbsp; to calculate the PCs for the LD-pruned vcf file. These PCs will be used as covariates in the sjQTL analysis.
 
 **3. sjQTL mapping**
 
 To perform sjQTL mapping, run the following scripts:
 
-$~~~~$**A. Generate all (splice junction, variant) pairs to run sjQTL association testing**
+&nbsp; &nbsp; &nbsp; &nbsp; **A. Generate all (splice junction, variant) pairs to run sjQTL association testing**
 
-$~~~~$Run ```sjQTL_prep.py```
+&nbsp; &nbsp; &nbsp; &nbsp; Run ```sjQTL_prep.py```
 
-$~~~~$Here is the usage of this python script:
+&nbsp; &nbsp; &nbsp; &nbsp; Here is the usage of this python script:
 
   ```
   usage: sjQTL_prep.py [-h] -s /path/to/splice/junction/usage/file -m /path/to/mutations/file -o /path/to/output/file [--mutation_window MUTATION_WINDOW]
@@ -120,15 +120,15 @@ $~~~~$Here is the usage of this python script:
 
   ```
 
-$~~~~$If you are access to a compute cluster, it will be faster to split the output of sjQTL_prep.py into multiple smaller files and run sjQTL analysis on each subfile simultaneously. You can split the output of sjQTL_prep.py with something like
+&nbsp; &nbsp; &nbsp; &nbsp; If you are access to a compute cluster, it will be faster to split the output of sjQTL_prep.py into multiple smaller files and run sjQTL analysis on each subfile simultaneously. You can split the output of sjQTL_prep.py with something like
 
   ```split -l ***PAIRS_PER_SUBFILE*** -d --additional-suffix=.txt ***sjQTL_prep.py output file*** chunk_```
 
-$~~~~$This command will split the output of sjQTL_prep.py into files with ```***PAIRS_PER_SUBFILE***``` (splice junction, variant) pairs. Each subfile will be named chunk_**.txt and will be compatible with the next step.
+&nbsp; &nbsp; &nbsp; &nbsp; This command will split the output of sjQTL_prep.py into files with ```***PAIRS_PER_SUBFILE***``` (splice junction, variant) pairs. Each subfile will be named chunk_**.txt and will be compatible with the next step.
 
-$~~~~$**B. Run sjQTL mapping**
+&nbsp; &nbsp; &nbsp; &nbsp; **B. Run sjQTL mapping**
 
-$~~~~$Next, run sjQTL mapping with ```sjQTL.py```. Use the output of the last step as the argument to the ```-c``` option. Note that you will also need a .ped file containing the sex of each individual in your population. Here is the format of a ped file (it is tab delimited):
+&nbsp; &nbsp; &nbsp; &nbsp; Next, run sjQTL mapping with ```sjQTL.py```. Use the output of the last step as the argument to the ```-c``` option. Note that you will also need a .ped file containing the sex of each individual in your population. Here is the format of a ped file (it is tab delimited):
 
   ```
   family_id	individual_id	paternal_id	maternal_id	sex	phenotype
@@ -139,9 +139,9 @@ $~~~~$Next, run sjQTL mapping with ```sjQTL.py```. Use the output of the last st
   BDB141	1017349 1017391	1017520	1	2
   ```
   
-$~~~~$Note that the only relevant fields for sjQTL mapping purposes are individual_id and sex. Everything else can be filled with dummy data for ```sjQTL.py```.
+&nbsp; &nbsp; &nbsp; &nbsp; Note that the only relevant fields for sjQTL mapping purposes are individual_id and sex. Everything else can be filled with dummy data for ```sjQTL.py```.
 
-$~~~~$Here is the usage of this python script:
+&nbsp; &nbsp; &nbsp; &nbsp; Here is the usage of this python script:
 
   ```
   usage: sjQTL.py [-h] -s /path/to/splice/junction/usage/file -m /path/to/mutations/file -pcs /path/to/plink2/pca/file -ped /path/to/ped/file -c /path/to/chunk/file -o /path/to/output/file [--min_minor_allele_frequency MIN_MAF] [--min_group_size MIN_GROUP_SIZE] [--min_mean_usage MIN_MEAN_USAGE] [--max_mean_usage MAX_MEAN_USAGE] [--usage_range_threshold USAGE_RANGE_THRESHOLD] [--threads N_THREADS]
@@ -175,11 +175,11 @@ $~~~~$Here is the usage of this python script:
     --threads N_THREADS   Number of cores to use (default: 4)
   ```
 
-$~~~~$**C. FDR correct and collate results**
+&nbsp; &nbsp; &nbsp; &nbsp; **C. FDR correct and collate results**
   
-$~~~~$Run ```collate_QTL_results.py``` to collate all sjQTL results into a single file (if you split the sjQTL mapping into many parallel computational runs) and to apply FDR correction. 
+&nbsp; &nbsp; &nbsp; &nbsp; Run ```collate_QTL_results.py``` to collate all sjQTL results into a single file (if you split the sjQTL mapping into many parallel computational runs) and to apply FDR correction. 
 
-$~~~~$Here is the usage of this python script:
+&nbsp; &nbsp; &nbsp; &nbsp; Here is the usage of this python script:
 
   ```
   usage: collate_QTL_results.py [-h] --QTL_results_dir /path/to/QTL/results/dir -o /path/to/output/file
@@ -194,11 +194,11 @@ $~~~~$Here is the usage of this python script:
                         File to write final results to
   ```
 
-$~~~~$**D. Select significant sjQTLs**
+&nbsp; &nbsp; &nbsp; &nbsp; **D. Select significant sjQTLs**
 
-$~~~~$Run ```select_significant_sjQTL_results.py``` to select signficant sjQTLs.
+&nbsp; &nbsp; &nbsp; &nbsp; Run ```select_significant_sjQTL_results.py``` to select signficant sjQTLs.
 
-$~~~~$Here is the usage of this python script:
+&nbsp; &nbsp; &nbsp; &nbsp; Here is the usage of this python script:
 
   ```
   usage: select_significant_sjQTL_results.py [-h] -i /path/to/sjQTL/full/results/tsv [-FDR FDR_THRESHOLD] [-effect_size Effect Size Threshold] -o /path/to/sjQTL/signficiant/results/tsv
