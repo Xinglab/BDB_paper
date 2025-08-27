@@ -13,8 +13,8 @@ This analysis compares sjQTLs discovered from lrRNA-seq data to GTEx sQTLs.
 
 ## Scripts (included in this folder)
 
-* [get_all_tested_sqtls_gtex_per_tissue.py](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/get_all_tested_sqtls_gtex_per_tissue.py)
-* [get_gtex_sQTL_overlap.py](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/get_gtex_sQTL_overlap.py)
+* [get_all_tested_sqtls_gtex_per_tissue.py](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/gtex_sqtl_overlap/get_all_tested_sqtls_gtex_per_tissue.py)
+* [get_gtex_sQTL_overlap.py](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/gtex_sqtl_overlap/get_gtex_sQTL_overlap.py)
 
 ## Databases
 
