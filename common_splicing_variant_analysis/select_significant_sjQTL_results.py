@@ -27,7 +27,8 @@ def check_0_to_1_input(numeric_type):
 
 
 def main():
-    message = """Produces a GTF file containing only novel transcripts discoverd by ESPRESSO for SQUANTI3 filtering"""
+    message = """This script filters the sjQTL results to those that we consider significant. Significance is defined to be those results that have
+                 an FDR below a user defined threshold (default: 0.05) and also have an effect size that is above a user defined threshold (default: 0.05). """
     parser = argparse.ArgumentParser(description=message)
 
     # Add arguments to parser

@@ -90,7 +90,7 @@ Calculate these PCs with the following steps:
 
 &nbsp; &nbsp; &nbsp; &nbsp; ```plink2 --vcf ***VCF FILE FROM PREVIOUS STEP*** --update-sex ***SEX_FILE*** 'col-num=3' --split-par hg38 --pca 10 --out ***PCs OUTPUT FILE***```
 
-&nbsp; &nbsp; &nbsp; &nbsp; to calculate the PCs for the LD-pruned vcf file. These PCs will be used as covariates in the sjQTL analysis.
+&nbsp; &nbsp; &nbsp; &nbsp; to calculate the first 10 PCs for the LD-pruned vcf file. These PCs will be used as covariates in the sjQTL analysis.
 
 **3. sjQTL mapping**
 
@@ -120,7 +120,7 @@ To perform sjQTL mapping, run the following scripts:
 
   ```
 
-&nbsp; &nbsp; &nbsp; &nbsp; If you are access to a compute cluster, it will be faster to split the output of sjQTL_prep.py into multiple smaller files and run sjQTL analysis on each subfile simultaneously. You can split the output of sjQTL_prep.py with something like
+&nbsp; &nbsp; &nbsp; &nbsp; If you have access to a compute cluster, it will be faster to split the output of sjQTL_prep.py into multiple smaller files and run sjQTL analysis on each subfile simultaneously. You can split the output of sjQTL_prep.py with something like
 
   ```split -l ***PAIRS_PER_SUBFILE*** -d --additional-suffix=.txt ***sjQTL_prep.py output file*** chunk_```
 
@@ -203,7 +203,7 @@ To perform sjQTL mapping, run the following scripts:
   ```
   usage: select_significant_sjQTL_results.py [-h] -i /path/to/sjQTL/full/results/tsv [-FDR FDR_THRESHOLD] [-effect_size Effect Size Threshold] -o /path/to/sjQTL/signficiant/results/tsv
 
-  Produces a GTF file containing only novel transcripts discoverd by ESPRESSO for SQUANTI3 filtering
+  This script filters the sjQTL results to those that we consider significant. Significance is defined to be those results that have an FDR below a user defined threshold (default: 0.05) and also have an effect size that is above a user defined threshold (default: 0.05).
 
   options:
     -h, --help            show this help message and exit
@@ -213,6 +213,6 @@ To perform sjQTL mapping, run the following scripts:
     -effect_size Effect Size Threshold
                           Minimum absolute effect size of a variant to consider association significant (default: 0.05)
     -o /path/to/sjQTL/signficiant/results/tsv
-                        Path to output tsv that will contain only signficiant sjQTL associations
+                          Path to output tsv that will contain only signficiant sjQTL associations
   ```
 
