@@ -48,7 +48,7 @@ Please refer to the [preprocess_genome_sequencing](https://github.com/Xinglab/BD
 
 ### 6. Common splicing variant discovery and analysis (sjQTL analysis)
 
-This analysis discovers common splicing variants and characterizes their molecular and phenotypic effects. Specifically, this analysis includes splice junction QTL (sjQTL) mapping, fine-mapping of sjQTL loci, sjQTL event classification, GWAS colocalization, CDK2AP/TLR1/CDK10 splicing event QTL analyses highlighted in the paper, and GTEx overlap analysis.
+This analysis discovers common splicing variants and characterizes their molecular and phenotypic effects. Specifically, this analysis includes splice junction QTL (sjQTL) mapping, fine-mapping of sjQTL loci, sjQTL event classification, GWAS colocalization, *CDK2AP*/*TLR1*/*CDK10* splicing event QTL analyses highlighted in the paper, and GTEx overlap analysis.
 
 Please refer to the [common_splicing_variant_analysis](https://github.com/Xinglab/BDB_paper/tree/main/common_splicing_variant_analysis) folder for full details.
 
