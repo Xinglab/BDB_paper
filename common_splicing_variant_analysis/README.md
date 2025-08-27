@@ -58,23 +58,23 @@ options:
 
 To control for population stratification, we include the top 10 genotype PCs in our sjQTL regressions. 
 
-NOTE: A file that we refer to as ```***SEX_FILE***``` is needed for some of the steps in this section. This file a tsv file with sex information of the cohort. This file needs to have three columns. The first column contain "0" for all individuals of the cohort. The second column must contain the sample id for all individuals in the cohort as it appears in the VCF file. Lastly, the third column must contain the sex ("1" for male, "2" for female) for its cooresponding sample (the sample id in the second column). This is not necessarily used to calculate the PCs, but is necessary to run the plink2 command without issues. 
+NOTE: A file that we refer to as ```***SEX_FILE***``` is needed for some of the steps in this section. This file is a tsv file with sex information of individuals in the cohort. This file needs to have three columns. The first column contain "0" for all individuals of the cohort. The second column must contain the sample id for all individuals in the cohort as it appears in the VCF file. Lastly, the third column must contain the sex ("1" for male, "2" for female) for its corresponding sample (the sample id in the second column). This is not necessarily used to calculate the PCs, but is necessary to run the plink2 command without issues. 
 
 Calculate these PCs with the following steps:
 
-  A. Subset to variants that have a minor allele count (MAC) of 5 or more 
+  **A. Subset to variants that have a minor allele count (MAC) of 5 or more**
 
   Run:
 
   ```bcftools norm -m -any ***COHORT VCF FILE*** | bcftools view -c 5:minor -Oz -o ***COHORT MAC FILTERED OUTPUT VCF FILE***``` 
 
-  B. Subset to variants that have a minor allele frequency (MAF) of 0.05 or more 
+  **B. Subset to variants that have a minor allele frequency (MAF) of 0.05 or more**
 
   Run:
 
   ```plink2 --vcf ***VCF FILE FROM PREVIOUS STEP*** --update-sex ***SEX_FILE*** 'col-num=3' --split-par hg38 --set-all-var-ids @:#[hg38]\$r,\$a --new-id-max-allele-len 500 --maf 0.05 --export vcf --out ***COHORT MAF FILTERED OUTPUT VCF FILE***```
 
-  C. Linkage disequilibrium (LD) pruning 
+  **C. Linkage disequilibrium (LD) pruning**
 
   Run:
 
@@ -84,7 +84,7 @@ Calculate these PCs with the following steps:
 
   ```plink2 --vcf ***VCF FILE FROM PREVIOUS STEP*** --update-sex ***SEX_FILE*** 'col-num=3' --split-par hg38 --extract *** *.prune.in file*** --export vcf bgz --out ***LD PRUNED OUTPUT VCF FILE***```
 
-  D. Run PCA on the LD pruned vcf file
+  **D. Run PCA on the LD pruned vcf file**
 
   Finally, run 
 
@@ -96,7 +96,7 @@ Calculate these PCs with the following steps:
 
 To perform sjQTL mapping, run the following scripts:
 
-  A. Generate all (splice junction, variant) pairs to run sjQTL association testing
+  **A. Generate all (splice junction, variant) pairs to run sjQTL association testing**
 
   Run ```sjQTL_prep.py```
 
@@ -126,7 +126,7 @@ To perform sjQTL mapping, run the following scripts:
 
   This command will split the output of sjQTL_prep.py into files with ```***PAIRS_PER_SUBFILE***``` (splice junction, variant) pairs. Each subfile will be named chunk_**.txt and will be compatible with the next step.
 
-  B. Run sjQTL mapping
+  **B. Run sjQTL mapping**
 
   Next, run sjQTL mapping with ```sjQTL.py```. Use the output of the last step as the argument to the ```-c``` option. Note that you will also need a .ped file containing the sex of each individual in your population. Here is the format of a ped file (it is tab delimited):
 
@@ -174,7 +174,7 @@ To perform sjQTL mapping, run the following scripts:
     --threads N_THREADS   Number of cores to use (default: 4)
   ```
 
-  C. FDR correct and collate results
+  **C. FDR correct and collate results**
   
   Run ```collate_QTL_results.py``` to collate all sjQTL results into a single file (if you split the sjQTL mapping into many parallel computational runs) and to apply FDR correction. 
 
@@ -193,7 +193,7 @@ To perform sjQTL mapping, run the following scripts:
                         File to write final results to
   ```
 
-  D. Select significant sjQTLs
+  **D. Select significant sjQTLs**
 
   Run ```select_significant_sjQTL_results.py``` to select signficant sjQTLs.
 
