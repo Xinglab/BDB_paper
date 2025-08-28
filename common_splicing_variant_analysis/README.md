@@ -8,5 +8,5 @@ Because this section comprises many different analyses, each one will have its o
 
 ### 1. [sjQTL mapping](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/sjqtl_mapping)
 ### 2. [GTEx sQTL overlap analysis](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/gtex_sqtl_overlap)
-### 3. [*CD2AP*/*TLR1*/*CDK10* splicing event QTL analyses]
+### 3. [*CD2AP*/*TLR1*/*CDK10* splicing event QTL analyses](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/CD2AP_TLR1_CDK10_splicing_event_qtl_analyses)
 
