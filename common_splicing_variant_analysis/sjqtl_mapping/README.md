@@ -1,6 +1,6 @@
 # sjQTL mapping
 
-This analysis maps sjQTLs.
+This analysis maps sjQTLs in a lrRNA-seq cohort.
 
 ## Dependencies
 
