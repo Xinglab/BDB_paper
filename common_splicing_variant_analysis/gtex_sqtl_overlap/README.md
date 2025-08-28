@@ -1,6 +1,6 @@
 # GTEx sQTL overlap analysis
 
-This analysis compares sjQTLs discovered from lrRNA-seq data to GTEx sQTLs.
+This analysis compares sjQTLs discovered from lrRNA-seq data to GTEx sQTLs. This assumes that you have already performed sjQTL analysis.
 
 ## Dependencies
 

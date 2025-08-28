@@ -1,6 +1,6 @@
 # *CD2AP*/*TLR1*/*CDK10* splicing event QTL analyses
 
-This analysis performs the splicing event QTL analyses for the splicing events presented in the paper for the genes *CD2AP*, *TLR1*, and *CDK10*
+This analysis performs the splicing event QTL analyses for the splicing events presented in the paper for the genes *CD2AP*, *TLR1*, and *CDK10*.
 
 ## Dependencies
 
