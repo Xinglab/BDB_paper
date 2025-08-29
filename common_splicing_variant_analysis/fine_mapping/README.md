@@ -55,7 +55,8 @@ Since the response variable in our sjQTL mapping is the usage of individual spli
 Here is the usage of this python script:
 
 ```
-usage: split_sjQTL_results_by_sj.py [-h] -i /path/to/input/sjQTL/results/file -o /path/to/output/dir [--FDR_THRESH FDR_THRESHOLD] [--EFFECT_SIZE_THRESH Effect Size Threshold]
+usage: split_sjQTL_results_by_sj.py [-h] -i /path/to/input/sjQTL/results/file -o /path/to/output/dir
+                                    [--FDR_THRESH FDR_THRESHOLD] [--EFFECT_SIZE_THRESH EFFECT_SIZE_THRESHOLD]
 
 Splits sjQTL results by splice junction in preparation for fine-mapping
 

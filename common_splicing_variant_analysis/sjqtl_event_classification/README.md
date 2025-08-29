@@ -1,4 +1,4 @@
-# sjQTL Event Classification
+# sjQTL event classification
 
 This analysis determines the splicing change associated with each sjQTL signal. This assumes that you have already performed sjQTL analysis and SuSiE fine-mapping of sjQTLs. See paper methods for how this classification actually works.
 
@@ -48,9 +48,13 @@ For each independent sjQTL signal and splice junction, we need to get all genes 
 
 Here is the usage of this python script:
 ```
-usage: sjqtl_as_classification_prep.py [-h] -i /path/to/independent/signals/file -signficiant_sjQTLs /path/to/significant/sjQTL/results/file -isoform_quant_file /path/to/ESPRESSO/isoform/quantification/file -gtf /path/to/ESPRESSO/GTF/file -o /path/to/output/file
+usage: sjqtl_as_classification_prep.py [-h] -i /path/to/independent/signals/file
+                                       -signficiant_sjQTLs /path/to/significant/sjQTL/results/file
+                                       -isoform_quant_file /path/to/ESPRESSO/isoform/quantification/file
+                                       -gtf /path/to/ESPRESSO/GTF/file -o /path/to/output/file
 
-Get a list of (variant, sj, gene) triples to test for the splicing event type that the variant induces. The output of this will be used to run the actual splicing event type analysis.
+Get a list of (variant, sj, gene) triples to test for the splicing event type that the variant induces. The output of
+this will be used to run the actual splicing event type analysis.
 
 options:
   -h, --help            show this help message and exit

@@ -25,7 +25,11 @@ To reproduce the splicing event QTL analyses for *CD2AP*, *TLR1*, and *CDK10* as
 Here is the usage of this python script:
 
 ```
-usage: transcript_structure_QTL.full_splicing_event.py [-h] -quant /path/to/ESPRESSO/quantification/file -gtf /path/to/ESPRESSO/GTF/file -m /path/to/mutations/file -pcs /path/to/plink2/pca/file -ped /path/to/ped/file -o /path/to/output/file [--min_minor_allele_frequency MIN_MAF] [--min_group_size MIN_GROUP_SIZE] [--window_size WINDOW_SIZE]
+usage: transcript_structure_QTL.full_splicing_event.py [-h] -quant /path/to/ESPRESSO/quantification/file
+                                                       -gtf /path/to/ESPRESSO/GTF/file -m /path/to/mutations/file
+                                                       -pcs /path/to/plink2/pca/file -ped /path/to/ped/file
+                                                       -o /path/to/output/file [--min_minor_allele_frequency MIN_MAF]
+                                                       [--min_group_size MIN_GROUP_SIZE] [--window_size WINDOW_SIZE]
 
 Runs transcript structure QTL analysis on CD2AP, CDK10, and TLR1
 
@@ -50,7 +54,6 @@ options:
                         (default: 2)
   --window_size WINDOW_SIZE
                         Mutation window size (default: 200kb)
-
 ```
 
 This script will output summary statistics for each splicing event QTL. 

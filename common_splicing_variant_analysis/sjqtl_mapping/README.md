@@ -93,9 +93,11 @@ To perform sjQTL mapping, run the following scripts:
 &nbsp; &nbsp; &nbsp; &nbsp; Here is the usage of this python script:
 
   ```
-  usage: sjQTL_prep.py [-h] -s /path/to/splice/junction/usage/file -m /path/to/mutations/file -o /path/to/output/file [--mutation_window MUTATION_WINDOW]
+  usage: sjQTL_prep.py [-h] -s /path/to/splice/junction/usage/file -m /path/to/mutations/file -o /path/to/output/file
+                     [--mutation_window MUTATION_WINDOW]
 
-  Generates a file mapping splice junctions to all variants within a specified window of the splice junction. These pairs will be tested in the sjQTL analysis.
+  Generates a file mapping splice junctions to all variants within a specified window of the splice junction. These
+  pairs will be tested in the sjQTL analysis.
 
   options:
     -h, --help            show this help message and exit
@@ -106,8 +108,8 @@ To perform sjQTL mapping, run the following scripts:
     -o /path/to/output/file
                           Path to the output tsv file
     --mutation_window MUTATION_WINDOW
-                          Window around each end of the splice junction to use when scanning for potential sjQTL variants (default: 200000)
-
+                          Window around each end of the splice junction to use when scanning for potential sjQTL
+                          variants (default: 200000)
   ```
 
 &nbsp; &nbsp; &nbsp; &nbsp; If you have access to a compute cluster, it will be faster to split the output of sjQTL_prep.py into multiple smaller files and run sjQTL analysis on each subfile simultaneously. You can split the output of sjQTL_prep.py with something like
@@ -134,7 +136,11 @@ To perform sjQTL mapping, run the following scripts:
 &nbsp; &nbsp; &nbsp; &nbsp; Here is the usage of this python script:
 
   ```
-  usage: sjQTL.py [-h] -s /path/to/splice/junction/usage/file -m /path/to/mutations/file -pcs /path/to/plink2/pca/file -ped /path/to/ped/file -c /path/to/chunk/file -o /path/to/output/file [--min_minor_allele_frequency MIN_MAF] [--min_group_size MIN_GROUP_SIZE] [--min_mean_usage MIN_MEAN_USAGE] [--max_mean_usage MAX_MEAN_USAGE] [--usage_range_threshold USAGE_RANGE_THRESHOLD] [--threads N_THREADS]
+  usage: sjQTL.py [-h] -s /path/to/splice/junction/usage/file -m /path/to/mutations/file -pcs /path/to/plink2/pca/file
+                -ped /path/to/ped/file -c /path/to/chunk/file -o /path/to/output/file
+                [--min_minor_allele_frequency MIN_MAF] [--min_group_size MIN_GROUP_SIZE]
+                [--min_mean_usage MIN_MEAN_USAGE] [--max_mean_usage MAX_MEAN_USAGE]
+                [--usage_range_threshold USAGE_RANGE_THRESHOLD] [--threads N_THREADS]
 
   Runs sjQTL analysis on a chunk of the (variant, splice junction) pairs generated from sjQTL_prep.py
 
@@ -155,7 +161,8 @@ To perform sjQTL mapping, run the following scripts:
     --min_minor_allele_frequency MIN_MAF
                           Minimum minor allele frequency to use for sjQTL testing (default: 0.05)
     --min_group_size MIN_GROUP_SIZE
-                          Minimum number of samples (apart from 0) in the 0/0, 0/1, and 1/1 groups for a variant (default: 2)
+                          Minimum number of samples (apart from 0) in the 0/0, 0/1, and 1/1 groups for a variant
+                          (default: 2)
     --min_mean_usage MIN_MEAN_USAGE
                           Minimum mean splice junction usage (default: 0.05)
     --max_mean_usage MAX_MEAN_USAGE
@@ -191,9 +198,13 @@ To perform sjQTL mapping, run the following scripts:
 &nbsp; &nbsp; &nbsp; &nbsp; Here is the usage of this python script:
 
   ```
-  usage: select_significant_sjQTL_results.py [-h] -i /path/to/sjQTL/full/results/tsv [-FDR FDR_THRESHOLD] [-effect_size Effect Size Threshold] -o /path/to/sjQTL/signficiant/results/tsv
+  usage: select_significant_sjQTL_results.py [-h] -i /path/to/sjQTL/full/results/tsv [-FDR FDR_THRESHOLD]
+                                           [-effect_size Effect Size Threshold]
+                                           -o /path/to/sjQTL/signficiant/results/tsv
 
-  This script filters the sjQTL results to those that we consider significant. Significance is defined to be those results that have an FDR below a user defined threshold (default: 0.05) and also have an effect size that is above a user defined threshold (default: 0.05).
+  This script filters the sjQTL results to those that we consider significant. Significance is defined to be those
+  results that have an FDR below a user defined threshold (default: 0.05) and also have an effect size that is above a
+  user defined threshold (default: 0.05).
 
   options:
     -h, --help            show this help message and exit

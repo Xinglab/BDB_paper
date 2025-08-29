@@ -46,7 +46,7 @@ This analysis preprocesses genome sequencing data (in our case, whole genome seq
 
 Please refer to the [preprocess_genome_sequencing](https://github.com/Xinglab/BDB_paper/tree/main/preprocess_genome_sequencing) folder for full details.
 
-### 6. Common splicing variant discovery and analysis (sjQTL analysis)
+### 6. Common splicing variant discovery and analysis
 
 This analysis discovers common splicing variants and characterizes their molecular and phenotypic effects. Specifically, this analysis includes splice junction QTL (sjQTL) mapping, fine-mapping of sjQTL loci, sjQTL event classification, GWAS colocalization, *CDK2AP*/*TLR1*/*CDK10* splicing event QTL analyses highlighted in the paper, and GTEx overlap analysis.
 
@@ -54,7 +54,7 @@ Please refer to the [common_splicing_variant_analysis](https://github.com/Xingla
 
 ## Issues
 
-For questions and concerns feel free to open an issue in this repository. We will get back to you as soon as possible. 
+For questions/concerns/bugs feel free to open an issue in this repository. We will get back to you as soon as possible. 
 
 ## Citation
 

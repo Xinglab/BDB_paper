@@ -29,19 +29,27 @@ Run ```find_common_variants_rna_dna.py``` to find shared variants between one lr
 Here is the usage of this python script:
 
 ```
-usage: find_common_variants_rna_dna.py [-h] -i /path/to/input/longcallr/vcf -s Name of sample for which the long read RNA seq was performed -d /path/to/WGS/vcf/directory
+usage: find_common_variants_rna_dna.py [-h] -i /path/to/input/longcallr/vcf
+                                       -s Name of sample for which the long read RNA seq was performed
+                                       -d /path/to/WGS/vcf/directory
 
-Runs bcftools isec on vcf file from longcallr and a panel of vcf files of WGS data. Produces vcf output files in the format of {rna_sample}_{wgs_sample}.vcf, which contain the number of shared variants between the longcallr vcf for sample {rna_sample} and the WGS vcf for sample {wgs_sample}. Assuming that
-your cohort has n samples, this script will output n files in your current working directory, each named [rna_sample]_[wgs_sample].vcf, which contains the variants that were called in the RNA variant calls of [rna_sample] and the DNA variant calls of [dna_sample]
+Runs bcftools isec on vcf file from longcallr and a panel of vcf files of WGS data. Produces vcf output files in the
+format of {rna_sample}_{wgs_sample}.vcf, which contain the number of shared variants between the longcallr vcf for
+sample {rna_sample} and the WGS vcf for sample {wgs_sample}. Assuming that your cohort has n samples, this script will
+output n files in your current working directory, each named [rna_sample]_[wgs_sample].vcf, which contains the
+variants that were called in the RNA variant calls of [rna_sample] and the DNA variant calls of [dna_sample]
 
 options:
   -h, --help            show this help message and exit
   -i /path/to/input/longcallr/vcf
-                        Path to VCF file of long read RNA seq data produced by longcallr. Must be bgzipped and tabix indexed
+                        Path to VCF file of long read RNA seq data produced by longcallr. Must be bgzipped and tabix
+                        indexed
   -s Name of sample for which the long read RNA seq was performed
                         Name of sample for which the long read RNA seq was performed.
   -d /path/to/WGS/vcf/directory
-                        Path to directory containing WGS VCF files of samples in your population. Please ensure that this directory contains only vcfs you want to include in the analysis and nothing else. Please also ensure each vcf in this directory is in the format of {SAMPLE_NAME}.vcf or
+                        Path to directory containing WGS VCF files of samples in your population. Please ensure that
+                        this directory contains only vcfs you want to include in the analysis and nothing else. Please
+                        also ensure each vcf in this directory is in the format of {SAMPLE_NAME}.vcf or
                         {SAMPLE_NAME}.vcf.gz. Note that {SAMPLE_NAME} cannot contain a "."
 ```
 
