@@ -2,7 +2,7 @@
 Author: David Wu (Xing Lab)
 Date: 2024.08.07
 
-Given the outputs of coloc_prep_1.py, create input files that will be used to run coloc
+Given the outputs of coloc_prep_1.gwas_catalog.py, create input files that will be used to run coloc
 
 Output files:
 

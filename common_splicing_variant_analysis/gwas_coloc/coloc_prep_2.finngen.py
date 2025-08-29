@@ -2,7 +2,7 @@
 Author: David Wu (Xing Lab)
 Date: 2024.08.07
 
-Given the outputs of coloc_prep_1_finngen.py, create input files that will be used to run coloc
+Given the outputs of coloc_prep_1.finngen.py, create input files that will be used to run coloc
 
 Output files:
 

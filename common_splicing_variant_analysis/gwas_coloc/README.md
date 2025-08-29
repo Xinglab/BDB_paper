@@ -29,16 +29,16 @@ This analysis colocalizes sjQTL loci with GWAS loci to find splicing explanation
 * [FinnGen](https://www.finngen.fi/en/access_results)
   * [Summary statistics files](https://console.cloud.google.com/storage/browser/finngen-public-data-r12/summary_stats/release?inv=1&invt=Ab5Sdg&pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22)))
     * Download all files
-    * Note that these files are for the R12 (Nov 2024) release used in the paper. You want to find updated summary statistics files for later releases as they come out.
+    * Note that these files are for the R12 (Nov 2024) release used in the paper. You may want to find updated summary statistics files for later releases as they come out.
   * [SuSiE fine-mapped results](https://console.cloud.google.com/storage/browser/finngen-public-data-r12/finemap/full/susie?pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22))&inv=1&invt=Ab5SdQ)
-    * Download all files
-    * Note that these files are for the R12 (Nov 2024) release used in the paper. You want to find updated summary statistics files for later releases as they come out.
+    * There are two types of files, those representing results using the default SuSiE coverage (0.95) and those using a more strict SuSiE coverage (0.99). We use the 0.95 cutoff, but feel free to use any of the runs you want. You may have to adjust the code slightly if you are using the more strict SuSiE coverage (0.99) files as they are named differently.
+    * Note that these files are for the R12 (Nov 2024) release used in the paper. You may want to find updated summary statistics files for later releases as they come out.
 
 * [GWAS Catalog](https://www.ebi.ac.uk/gwas/home)
   * [All significant GWAS associations](https://www.ebi.ac.uk/gwas/api/search/downloads/alternative)
   * [Trait mappings metadata file](https://www.ebi.ac.uk/gwas/api/search/downloads/trait_mappings)
   * [List of all GWAS studies with summary statistics data](https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/harmonised_list.txt)
-    * Download any/all of the data studies you are interested in from this list using something like ```wget```. Summary statistics data files all end in ```*.h.tsv.gz```.
+    * Download any/all of the data studies you are interested in from this list using something like ```wget```. The filepaths in the linked file are not absolute filepaths, so you must add the prefix ```https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/``` to all filepaths in the linked file. Summary statistics data files all end in ```*.h.tsv.gz```.
     * In addition to the ```*.h.tsv.gz``` files, please make sure to also download metadata files associated with each study of interest. These should be in the same directory as the summary statistics files and have the same prefix but end in ```.h.tsv.gz-meta.yaml``` instead of ```*.h.tsv.gz```.
 
 Note: for some downloads, you will be downloading lots of files. Make sure that you download these files into a single directory with NOTHING else inside that directory. Downstream scripts will assume that the directory containing these database files contain just those files and nothing else.
@@ -49,7 +49,7 @@ NOTE: the steps for GWAS Catalog and FinnGen colocalization analysis are the sam
 
 **1. Get list of all GWAS phenotypes and their significant GWAS loci**
 
-We first begin by processing the GWAS data to identify phenotypes and their top variants. This will be used for the colocalization analysis.
+We first begin by processing the GWAS data to identify phenotypes and their top GWAS loci variants. This will be used for the colocalization analysis.
 
 To process the GWAS Catalog data, run ```coloc_prep_1.gwas_catalog.py```. Note that data downloaded from the GWAS Catalog should be input as parameters to the ```--sumstats_dir```, ```--sumstats_metadata_dir```, ```--gwas_trait_mappings_file```, and ```--gwas_catalog_associations_file``` options.
 
@@ -109,7 +109,7 @@ options:
 
 **2. Generate input files for colocalization analysis**
 
-Using the results from the previous step, we now generate the input files for the colocalzation analysis. To do this for GWAS Catalog data, run ```coloc_prep_2.gwas_catalog.py```. This script will output many colocalization files in the format ```*SOME NUMBER*.tsv``` representing the input to one colocalization analysis between a single sjQTL locus and GWAS locus. The SOME NUMBER prefix is an internal colocalization ID number for the colocalization that our code uses. ```coloc_prep_2.gwas_catalog.py``` will also output a file named ```metadata.tsv``` with metadata for each internal colocalization ID number, including the specific sjQTL loci, GWAS loci, and other information for the internal colocalization ID number.
+Using the results from the previous step, we now generate the input files for the colocalzation analysis. To do this for GWAS Catalog data, run ```coloc_prep_2.gwas_catalog.py```. This script will output many colocalization files in the format ```*SOME NUMBER*.tsv``` representing the input to one colocalization analysis between a single sjQTL locus and GWAS locus. The ```*SOME NUMBER*``` prefix is an internal colocalization ID number for the colocalization that our code uses. ```coloc_prep_2.gwas_catalog.py``` will also output a file named ```metadata.tsv``` with metadata for each internal colocalization ID number, including the specific sjQTL locus, GWAS locus, and other colocalization information for the internal colocalization ID number.
 
 Here is the usage of this python script:
 
@@ -150,7 +150,7 @@ options:
                         Path to directory to write output files to
 ```
 
-Run ```coloc_prep_2.finngen.py``` to perform this step for FinnGen data. Note that this script requires a file (specified by the --phenotypes parameter) containing a list of all phenotypes to be analyzed. This is so that you can split up this computation into multiple nodes in a compute cluster. This file should contain one FinnGen phenotype per line. This file can contain as little as one phenotype to as many as all the phenotypes output by ```coloc_prep_1.finngen.py```.
+Run ```coloc_prep_2.finngen.py``` to perform this step for FinnGen data. Note that this script requires a file (specified by the --phenotypes parameter) containing a list of all phenotypes to be analyzed. This is so that you can split up this computation into multiple chunks for parallel processing if you have to hardware. This file should contain one FinnGen phenotype per line. This file can contain as little as one phenotype to as many as all the phenotypes output by ```coloc_prep_1.finngen.py```. The outputs of this script are similiar in format to the outputs of ```coloc_prep_2.gwas_catalog.py```. Therefore, please refer to the description above to see what the output files are for ```coloc_prep_2.finngen.py```
 
 Here is the usage of this python script:
 
@@ -186,7 +186,7 @@ options:
 
 **3. Run colocalization analyses**
 
-Now we are ready to run colocalization analyses. To do this for GWAS Catalog data, run ```coloc.gwas_catalog.R```
+Now we are ready to run colocalization analyses. To do this for GWAS Catalog data, run ```coloc.gwas_catalog.R```. Note that the input file to this R script is the ```metadata.tsv``` file that is output by ```coloc_prep_2.gwas_catalog.py```.
 
 Here is the usage of this R script:
 
@@ -207,7 +207,7 @@ Usage: Rscript coloc.gwas_catalog.R <input_file.tsv> <output_directory> <coloc_t
   <coloc_threshold>  : Threshold for the H4 posterior probability to consider to the coloc significant (between 0 and 1)
 ```
 
-To perform the colocalization analysis for FinnGen, run ```coloc.finngen.R```
+To perform the colocalization analysis for FinnGen, run ```coloc.finngen.R```. Note that the input file to this R script is the ```metadata.tsv``` file that is output by ```coloc_prep_2.finngen.py```.
 
 Here is the usage of this R script:
 
