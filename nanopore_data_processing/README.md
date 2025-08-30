@@ -18,7 +18,7 @@ Use dorado to demultiplex and basecall your raw nanopore sequencing data as appl
 
 **2. Map basecalled reads to reference genome with minimap2**
 
-We use minimap2 to map lrRNA-seq reads to the hg38 reference genome. Specifically, we use the following command:
+We use minimap2 to map lrRNA-seq reads to the hg38 reference genome. Specifically, we use the following command on each sample's fastq (which is produced from the previous step):
 
 ```minimap2 -ax splice --secondary=no --junct_bed junctions.bed hg38.fasta ***BASECALLED SAMPLE FASTQ FILE*** -o ***OUTPUT SAM FILE***```
 

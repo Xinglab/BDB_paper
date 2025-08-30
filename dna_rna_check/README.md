@@ -2,6 +2,11 @@
 
 This analysis checks the agreement between variants called from lrRNA-seq and genome sequencing. This ensures that no sample swaps occured during processing of the samples.
 
+## Prerequisites
+
+* You should have already run the [Processing raw nanopore sequencing data](https://github.com/Xinglab/BDB_paper/tree/main/nanopore_data_processing) step and have analysis ready lrRNA-seq bam files
+* You should have VCF files containing variants detected with genome sequencing for each lrRNA-seq sample. You should have a directory containing one VCF per sample containing all genetic variants called in that sample using genome sequencing.
+
 ## Dependencies
 
 **Tools:**
@@ -20,11 +25,11 @@ This analysis checks the agreement between variants called from lrRNA-seq and ge
 
 **1. Call variants on lrRNA-seq data with longcallR**
 
-Use [longcallR](https://github.com/huangnengCSU/longcallR) to call variants on the lrRNA-seq data. Please see the user manual of longcallR for detailed instructions.
+Use [longcallR](https://github.com/huangnengCSU/longcallR) to call variants on each of the lrRNA-seq bam files generated from [Processing raw nanopore sequencing data](https://github.com/Xinglab/BDB_paper/tree/main/nanopore_data_processing). Please see the user manual of longcallR for detailed instructions.
 
 **2. Find overlap between DNA and RNA variants**
 
-Run ```find_common_variants_rna_dna.py``` to find shared variants between one lrRNA-seq based VCF file and each DNA-based VCF file. You should run this command for all lrRNA-seq VCF files seperately.
+Run ```find_common_variants_rna_dna.py``` to find shared variants between one lrRNA-seq based VCF file and each DNA-based VCF file. You should run this command for all lrRNA-seq VCF files seperately. Pass the directory containing sample genome sequencing VCF files as the argument to the required ```-d``` option. 
 
 Here is the usage of this python script:
 
@@ -37,7 +42,7 @@ Runs bcftools isec on vcf file from longcallr and a panel of vcf files of WGS da
 format of {rna_sample}_{wgs_sample}.vcf, which contain the number of shared variants between the longcallr vcf for
 sample {rna_sample} and the WGS vcf for sample {wgs_sample}. Assuming that your cohort has n samples, this script will
 output n files in your current working directory, each named [rna_sample]_[wgs_sample].vcf, which contains the
-variants that were called in the RNA variant calls of [rna_sample] and the DNA variant calls of [dna_sample]
+variants that were called in the RNA variant calls of [rna_sample] and the DNA variant calls of [dna_sample].
 
 options:
   -h, --help            show this help message and exit
@@ -53,9 +58,13 @@ options:
                         {SAMPLE_NAME}.vcf.gz. Note that {SAMPLE_NAME} cannot contain a "."
 ```
 
+As the usage statement describes, assuming that your cohort has n samples, this script will
+output n files in your current working directory, each named ```[rna_sample]_[wgs_sample].vcf```, which contains the
+variants that were called in the RNA variant calls of ```[rna_sample]``` and the DNA variant calls of ```[dna_sample]```. Aggregate all these files into a directory that contains nothing else. This will be used in the next step.
+
 **3. Find matching pairs of RNA and DNA samples**
 
-Run ```check_rna_dna_match.py``` on the results from step 2 to find, for each RNA sample, the best matching DNA sample (the one with the most overlapping variants). You can then check for any mismatches.
+Run ```check_rna_dna_match.py``` on the directory containing all results from step 2. This script will find, for each RNA sample, the best matching DNA sample (the one with the most overlapping variants). You can then check for any mismatches.
 
 ```
 usage: check_rna_dna_match.py [-h] -d /path/to/directory/with/find_common_variants_rna_dna.py/output/files
@@ -67,3 +76,5 @@ options:
   -d /path/to/directory/with/find_common_variants_rna_dna.py/output/files
                         Directory containing all outputs of find_common_variants_rna_dna.py
 ```
+
+As stated in the usage, this script prints the best matching DNA sample for each RNA sample.

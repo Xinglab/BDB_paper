@@ -2,6 +2,12 @@
 
 This analysis performs the splicing event QTL analyses for the splicing events presented in the paper for the genes *CD2AP*, *TLR1*, and *CDK10*.
 
+## Prerequisites
+
+* You should have run the [Full-length transcript discovery and quantification with ESPRESSO](https://github.com/Xinglab/BDB_paper/tree/main/espresso) analysis and have ESPRESSO quantifications and GTF file
+* You should have run the [Preprocess genome sequencing data](https://github.com/Xinglab/BDB_paper/blob/main/preprocess_genome_sequencing) analysis and have a VCF file containing all variants in your cohort that is analysis ready
+* You should have created the QTL covariate and sample variant dosage matrix files from the [sjQTL mapping](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/sjqtl_mapping) analysis
+
 ## Dependencies
 
 **Tools:**
@@ -20,7 +26,7 @@ This analysis performs the splicing event QTL analyses for the splicing events p
 
 **1. Run *CD2AP*, *TLR1*, and *CDK10* splicing event QTL analyses**
 
-To reproduce the splicing event QTL analyses for *CD2AP*, *TLR1*, and *CDK10* as presented in the paper, run the script ```transcript_structure_QTL.full_splicing_event.py```. You will the same covariate files as the regular sjQTL analysis.
+To reproduce the splicing event QTL analyses for *CD2AP*, *TLR1*, and *CDK10* as presented in the paper, run the script ```transcript_structure_QTL.full_splicing_event.py```. You will use the same sample variant dosage and covariate files (ped and genotype PCs) as the regular sjQTL analysis (see [sjQTL mapping](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/sjqtl_mapping) page for full details). Additionally, you will need ESPRESSO transcript isoform quantification and transcript annotation GTF files from the [Full-length transcript discovery and quantification with ESPRESSO](https://github.com/Xinglab/BDB_paper/tree/main/espresso) analysis.
 
 Here is the usage of this python script:
 
@@ -56,4 +62,4 @@ options:
                         Mutation window size (default: 200kb)
 ```
 
-This script will output summary statistics for each splicing event QTL. 
+This script will output summary statistics for each splicing event QTL to the specific output file. 

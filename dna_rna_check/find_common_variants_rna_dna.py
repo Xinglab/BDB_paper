@@ -21,7 +21,7 @@ def main():
     message = """Runs bcftools isec on vcf file from longcallr and a panel of vcf files of WGS data. Produces vcf output files in the format of {rna_sample}_{wgs_sample}.vcf,
               which contain the number of shared variants between the longcallr vcf for sample {rna_sample} and the WGS vcf for sample {wgs_sample}. Assuming that your cohort
               has n samples, this script will output n files in your current working directory, each named [rna_sample]_[wgs_sample].vcf, which contains the variants that were 
-              called in the RNA variant calls of [rna_sample] and the DNA variant calls of [dna_sample]"""
+              called in the RNA variant calls of [rna_sample] and the DNA variant calls of [dna_sample]."""
     parser = argparse.ArgumentParser(description=message)
 
     # Add arguments to parser

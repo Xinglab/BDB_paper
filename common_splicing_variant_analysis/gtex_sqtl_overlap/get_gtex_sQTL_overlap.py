@@ -24,7 +24,7 @@ def main():
     parser.add_argument('-sig_sjQTLs', metavar='/path/to/significant/sjQTLs/data', required=True,
         help='Path to the output of select_significant_sjQTL_results.py representing signficiant sjQTLs')
     parser.add_argument('-gtex_data_dir', metavar='/path/to/GTEx/dir', required=True,
-        help='Path to directory containing significant GTEx sQTL assocation parquet files and files generated from get_all_tested_sqtls_gtex_per_tissue.py')
+        help='Path to directory containing significant GTEx sQTLs parquet files and files generated from get_all_tested_sqtls_gtex_per_tissue.py')
     parser.add_argument('-sj_to_genes_file', metavar='/path/to/sj/to/genes/file', required=True,
         help='Path to the splice junction to gene file mapping produced by quantify_splice_junction_usage.counts.py')
 

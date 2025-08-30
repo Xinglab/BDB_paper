@@ -52,6 +52,12 @@ This analysis discovers common splicing variants and characterizes their molecul
 
 Please refer to the [common_splicing_variant_analysis](https://github.com/Xinglab/BDB_paper/tree/main/common_splicing_variant_analysis) folder for full details.
 
+### 7. Getting gnomAD allele frequency information on cohort variants (needed for allele-specific and genetic disease diagnosis analyses)
+
+This analysis retrieves the gnomAD allele frequency (AF) of each variant in the genome sequencing data. This will be used in the allele-specific and genetic disease diagnosis analyses.
+
+Please refer to the [get_gnomad_af](https://github.com/Xinglab/BDB_paper/tree/main/get_gnomad_af) folder for full details.
+
 ## Issues
 
 For questions/concerns/bugs feel free to open an issue in this repository. We will get back to you as soon as possible. 
