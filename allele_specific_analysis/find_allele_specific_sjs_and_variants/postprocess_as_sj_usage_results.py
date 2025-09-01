@@ -112,7 +112,6 @@ def main():
     dfs_to_merge = list()
     for input_file in tqdm(all_input_files):
         # Initialize variables to store splice junction quantification information
-        sample = input_file.split('.')[0]
         df = pd.read_csv(f"{input_dir}/{input_file}", sep='\t', index_col=None)
         dfs_to_merge.append(df)
 

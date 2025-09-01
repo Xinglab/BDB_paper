@@ -10,7 +10,7 @@ usage() {
     echo "  RNA sequencing reads."
     echo
     echo "  This script will generate two output BAM files, representing long-read RNA-seq of the sample's two haplotypes,"
-    echo "  and a log file with some statistics on the phasing"
+    echo "  and a log file with some statistics on the phasing."
     echo
     echo "Required Arguments:"
     echo "  -v, --variants-vcf     : Path to the sample's WGS variants (VCF file)"

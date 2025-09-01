@@ -29,12 +29,12 @@ This analysis discovers, for each sample in the cohort, splice junctions that ar
 
 ## Scripts (included in this folder)
 
-* [phase_reads.sh](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/phase_reads.sh)
-* [quantify_splice_junction_usage_by_haplotype.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/quantify_splice_junction_usage_by_haplotype.py)
-* [find_allele_specific_splice_junction_usages.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_splice_junction_usages.py)
-* [phase_variants.sh](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/phase_variants.sh)
-* [get_variants_for_AS_analysis.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/get_variants_for_AS_analysis.py)
-* [postprocess_as_sj_usage_results.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/postprocess_as_sj_usage_results.py)
+* [phase_reads.sh](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/phase_reads.sh)
+* [quantify_splice_junction_usage_by_haplotype.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/quantify_splice_junction_usage_by_haplotype.py)
+* [find_allele_specific_splice_junction_usages.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/find_allele_specific_splice_junction_usages.py)
+* [phase_variants.sh](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/phase_variants.sh)
+* [get_variants_for_AS_analysis.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/get_variants_for_AS_analysis.py)
+* [postprocess_as_sj_usage_results.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/postprocess_as_sj_usage_results.py)
 
 ## Steps:
 
@@ -64,7 +64,7 @@ Description:
   RNA sequencing reads.
 
   This script will generate two output BAM files, representing long-read RNA-seq of the sample's two haplotypes,
-  and a log file with some statistics on the phasing
+  and a log file with some statistics on the phasing.
 
 Required Arguments:
   -v, --variants-vcf     : Path to the sample's WGS variants (VCF file)
@@ -80,7 +80,7 @@ Optional Arguments:
 
 **3. Quantify splice junction usage in each sample's haplotypes**
 
-Quantify haplotype-specific splice junction usage in each sample by running ```quantify_splice_junction_usage_by_haplotype.py``` on the sample's two haplotype resolved lrRNA-seq BAM files produced by the previous step. 
+Quantify haplotype-specific splice junction usage in each sample by running ```quantify_splice_junction_usage_by_haplotype.py``` on the sample's two haplotype resolved lrRNA-seq BAM files produced by the previous step. In the paper, we used a MAPQ threshold of 1.
 
 Here is the usage of this python script:
 
@@ -115,7 +115,7 @@ options:
 
 **4. Find differentially used splice junctions across a sample's two haplotypes**
 
-With haplotype-resolved splice junction counts, we can perform allele-specific splice junction analysis. To do this, run ```find_allele_specific_splice_junction_usages.py``` on the output file generated from the previous step for all samples in the cohort. Make sure that the output file name (specified by the ```-o``` option) has a prefix ```***SAMPLE NAME***.```. The postprocessing scripts later on will use this prefix to determine which sample the data in the file is from. Make sure that the output file name (specified by the ```-o``` option) ends in ```.as.events```. This suffix is what is used to identify the outputs of this analysis in later steps.
+With haplotype-resolved splice junction counts, we can perform allele-specific splice junction analysis. To do this, run ```find_allele_specific_splice_junction_usages.py``` on the output file generated from the previous step for all samples in the cohort. Make sure that the output file name (specified by the ```-o``` option) ends in ```.as.events```. This suffix is what is used to identify the outputs of this analysis in later steps.
 
 Here is the usage of this python script:
 
@@ -132,10 +132,9 @@ usage: find_allele_specific_splice_junction_usages.py [-h]
                                                       [--alpha ALPHA]
                                                       [--n_simulations N_SIMULATIONS]
 
-Given a file with splice junction usage counts per haplotype, perform a
-fischer's exact test on the 2x2 haplotype by splice junction counts table
+Given a file with splice junction usage counts per haplotype, perform Fischer's exact test on the 2x2 haplotype by splice junction counts table
 to see if the splice junction usage is significantly different between
-haplotypes. Writes the results to the specified output file
+haplotypes. Writes the results to the specified output file.
 
 options:
   -h, --help            show this help message and exit

@@ -144,7 +144,7 @@ def process_row(row_data, min_counts, usage_diff_thresh, sample, power_min, alph
 
 
 def main():
-    message = """Given a file with splice junction usage counts per haplotype, perform a fischer's exact test on the 2x2 haplotype by splice junction
+    message = """Given a file with splice junction usage counts per haplotype, perform Fischer's exact test on the 2x2 haplotype by splice junction
                  counts table to see if the splice junction usage is significantly different between haplotypes. Writes the results to the specified output file"""
     parser = argparse.ArgumentParser(description=message)
     
