@@ -1,6 +1,6 @@
-# Getting gnomAD allele frequency information on cohort variants (needed for allele-specific and genetic disease diagnosis analyses)
+# gnomAD allele frequency variant annotation
 
-This analysis retrieves the gnomAD allele frequency (AF) of each variant in the genome sequencing data. This will be used in the allele-specific and genetic disease diagnosis analyses.
+This analysis retrieves the gnomAD allele frequency (AF) of each variant in the cohort's genome sequencing data. This will be used in the allele-specific and genetic disease diagnosis analyses.
 
 ## Prerequisites
 

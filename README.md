@@ -52,11 +52,17 @@ This analysis discovers common splicing variants and characterizes their molecul
 
 Please refer to the [common_splicing_variant_analysis](https://github.com/Xinglab/BDB_paper/tree/main/common_splicing_variant_analysis) folder for full details.
 
-### 7. Getting gnomAD allele frequency information on cohort variants (needed for allele-specific and genetic disease diagnosis analyses)
+### 7. gnomAD allele frequency variant annotation
 
-This analysis retrieves the gnomAD allele frequency (AF) of each variant in the genome sequencing data. This will be used in the allele-specific and genetic disease diagnosis analyses.
+This analysis retrieves the gnomAD allele frequency (AF) of each variant in the cohort's genome sequencing data. This will be used in the allele-specific and genetic disease diagnosis analyses.
 
 Please refer to the [get_gnomad_af](https://github.com/Xinglab/BDB_paper/tree/main/get_gnomad_af) folder for full details.
+
+### 8. Allele-specific splice junction analysis
+
+This analysis discovers, for each sample in the cohort, splice junctions that are differentially used between the two haplotypes of that sample. It also finds all proximal heterozygous variants near a differentially used splice junction that could explain the observed allele-specific usage of the splice junction.
+
+Please refer to the [allele_specific_analysis](https://github.com/Xinglab/BDB_paper/tree/main/allele_specific_analysis) folder for full details.
 
 ## Issues
 
