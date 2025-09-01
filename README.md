@@ -60,7 +60,7 @@ Please refer to the [get_gnomad_af](https://github.com/Xinglab/BDB_paper/tree/ma
 
 ### 8. Allele-specific splice junction analysis
 
-This analysis discovers, for each sample in the cohort, splice junctions that are differentially used between the two haplotypes of that sample. It also finds all proximal heterozygous variants near a differentially used splice junction that could explain the observed allele-specific usage of the splice junction.
+This analysis uses allele-specific splice junction analysis to discover, for each sample in the cohort, splice junctions that are differentially used between the two haplotypes of that sample. It also finds all proximal heterozygous variants near a differentially used splice junction that could explain the observed allele-specific usage of the splice junction. Additional downstream analysis include: comparison of allele specific splice junction associated variants to sjQTLs, SpliceAI prioritization of likely causal splicing mutations responsible for allele-specific splice junctions, quantification of SpliceAI prioritized variants across genes and the cohort, implication of SpliceAI prioritized variants in GWAS loci, and the ***CARD9*** and ***PUF60*** analyses shown in the paper.  
 
 Please refer to the [allele_specific_analysis](https://github.com/Xinglab/BDB_paper/tree/main/allele_specific_analysis) folder for full details.
 
