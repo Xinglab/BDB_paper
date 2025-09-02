@@ -2,7 +2,9 @@
 
 This analysis integrates genetic variant data, lrRNA-seq data, and phenotype data (in the form of [HPO](https://hpo.jax.org/) terms) to find Mendelian disease diganoses in the cohort. This framework can be applied to any dataset (1) that has Mendelian disease patients and (2) has genomic, long-read transcriptomic, and clinical phenotyping data. Because our BDB dataset is enriched in Mendelian disease patients, it is an ideal dataset to apply this framework to. 
 
-Before you can run the Mendelian disease diagnosis pipeline, you must first preprocess the genome sequencing data, run gene-to-phenotyping score with AMELIE, and build a Mendelian disease inheritance database. Therefore, this README is split into multiple sections. The first section details the preprocessing of genome sequencing data for the Mendelian disease diagnosis scripts. The second section walks through how to run AMELIE on your cohort. The third section walks through how to create the Mendelian disease inheritance database. The last section walks through how to run the Mendelian disease diagnosis pipeline.
+Before you can run the Mendelian disease diagnosis pipeline, you must first preprocess the genome sequencing data, run gene-to-phenotype scoring with AMELIE, and build a Mendelian disease inheritance database. Therefore, this README is split into multiple sections. The first section details the preprocessing of genome sequencing data for the Mendelian disease diagnosis scripts. The second section walks through how to run AMELIE on cohort probands. The third section walks through how to create the Mendelian disease inheritance database. The last section walks through how to run the Mendelian disease diagnosis pipeline.
+
+NOTE: for the rest of this document, a person that you are trying to diagnose with a Mendelian disease will be referred to as a "proband".
 
 ## Prerequisites
 
@@ -45,7 +47,7 @@ This analysis will produce sample to variant annotations that will be used by th
 
 **1. Generate family level VCF files**
 
-Run ```generate_family_vcfs.py``` to create one family VCF for each patient you are attempting to diagnose. A family VCF contains variant calls from the patient (which we refer to as the proband) and their parents. Note that we do not require parental information, but it will improve diagnosis.
+Run ```generate_family_vcfs.py``` to create one family VCF for each patient you are attempting to diagnose. A family VCF contains variant calls from the proband and their parents. Note that we do not require parental information, but it will improve diagnosis.
 
 NOTE: the input VCF file to this script needs to contain variant information on BOTH probands and their parents, which is different from all other analyses. 
 
@@ -144,7 +146,7 @@ Lastly, generate sample variant annotation files by running ```get_sample_varian
 
 This script will output two files that will be used in the Medelian disease diagnosis script. The output file specified by the ```-o``` will be a tsv file containing (sample, variant) annotations. Each annotation will describe how many copies of the variant sequence, reference sequence, and other nonreference sequences the sample has at that variant position, and the same info for the sample's parents (if data is available). The output file specified by the ```--pathogenic_variants_out``` contains the same information as the ```-o``` file, but only contains ClinVar pathogenic or likely pathogenic variants. It also contains gene and clinical significance annotations for each variant. The variants in this file are considered pathogenic variants by our pipeline. 
 
-NOTE: the ```--af_cutoff``` option allows you to filter out variants in the final variant database based on their gnomAD allele frequency. This filter only applies to variants written to the ```-o``` file, as pathogenic variants are considered regardless of their population allele frequency. In our paper, we used a threshold of 0.01. This goal of this filtering step is to remove common variants that are not likely to be pathogenic. 
+NOTE: the ```--af_cutoff``` option allows you to filter out variants in the final variant database based on their gnomAD allele frequency. This filter only applies to variants written to the ```-o``` file, as pathogenic variants are considered regardless of their population allele frequency. In our paper, we used a threshold of 0.01. This goal of this filtering step is to remove common variants that are not likely to be pathogenic based on their population allele frequency. 
 
 Here is the usage of this Python script:
 
@@ -200,7 +202,7 @@ This analysis will, for each proband, rank genes based on their ability to expla
 
 **1. Run AMELIE on all probands**
 
-Run ```run_amelie.py``` once for each proband of your cohort. Note that this script requires a file (specified by the ```-g``` option) containing a list of ensembl gene IDs that you would like to rank. In our paper, we use all protein coding genes, but you may want to use something else. The expected file format for your ensembl gene list is one gene ID per line. This script also requires you to provide a phenotypes file (specified by the ```-p``` option). This should be a TSV file at least two columns, "patient_ID" containing patient IDs and "hpo_code" containing HPO codes. Each row should contain one patient to one HPO code mapping.
+Run ```run_amelie.py``` once for each proband of your cohort. Note that this script requires a file (specified by the ```-g``` option) containing a list of ensembl gene IDs that you would like to rank. In our paper, we use all protein coding genes, but you may want to use something else. The expected file format for your ensembl gene list is one gene ID per line. This script also requires you to provide a phenotypes file (specified by the ```-p``` option). This should be a TSV file with at least two columns, "patient_ID" containing patient IDs and "hpo_code" containing HPO codes. Each row should contain one patient to one HPO code mapping.
 
 The output file will be a TSV file with three columns, "Patient", "Gene", and "AMELIE Score". Each row represents a gene with its AMELIE score, and rows are sorted from highest AMELIE score to lowest. Note that a higher AMELIE score represents a better match between the gene and the proband's phenotypes. 
 

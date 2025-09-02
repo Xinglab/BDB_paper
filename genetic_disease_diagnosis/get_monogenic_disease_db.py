@@ -3,7 +3,7 @@ Author: David Wu (Xing Lab)
 Date: 2024.08.07
 
 This is a script designed to query the OMIM API for all disease-gene-inheritance associations. 
-It will dump the results to a TSV file mapping OMIM disease ID to causative gene and inheritance mode.
+It will dump the results in the form of JSON files to the user-specific output directory.
 '''
 
 
