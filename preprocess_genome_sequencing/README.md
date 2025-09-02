@@ -4,7 +4,9 @@ This analysis preprocesses genome sequencing data (in our case, whole genome seq
 
 ## Prerequisites:
 
-We assume that you already have a single VCF file containing genetic variant information from all members of your cohort. We also assume that the VCF file is analysis ready (including performing QC and filtering).
+We assume that you already have a single VCF file containing genetic variant information from all members of your cohort. We also assume that the VCF file is analysis ready (including performing QC and filtering). 
+
+NOTE: for the Mendelian disease diagnosis pipeline, we also use genetic variant data from the parents of each cohort member. Therefore, to prepare data for that analysis specifically, start with a VCF file containing variant calls from all cohort members and their parents (if available). 
 
 ## Dependencies
 

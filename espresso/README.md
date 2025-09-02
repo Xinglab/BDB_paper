@@ -4,7 +4,7 @@ This analysis discovers and quantifies full-length transcript isoforms using our
 
 ## Prerequisites
 
-* You should have already run the [Processing raw nanopore sequencing data](https://github.com/Xinglab/BDB_paper/tree/main/nanopore_data_processing) step and have analysis ready lrRNA-seq bam files.
+* You should have already run the [Processing raw nanopore sequencing data](https://github.com/Xinglab/BDB_paper/tree/main/nanopore_data_processing) step and have analysis ready lrRNA-seq bam files
 * Have the hg38 genome fasta and the GENCODE transcript annotations ready. THey are required for running ESPRESSO. Some scripts in this step will also use them.
 
 ## Dependencies
