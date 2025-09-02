@@ -10,3 +10,4 @@ Because this section comprises many different analyses, each one will have its o
 ### 2. [sjQTL comparison analysis](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/sjqtl_comparison)
 ### 3. [SpliceAI variant prioritization and analysis](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/spliceai_analysis)
 ### 4. [Explaining GWAS loci with SpliceAI prioritized variants](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/explain_gwas)
+### 5. [Allele-specific *CARD9* and *PUF60* splicing event analyses](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/CARD9_PUF60_analyses)
