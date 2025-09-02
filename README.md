@@ -12,7 +12,7 @@ Our paper uses [hg38](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/G
 
 ## Analyses not present in this repository
 
-We assume that VCF files for cohort-level DNA sequencing data is present. There are numerous established pipelines for variant calling on DNA sequencing data. One example includes the [GATK HaplotypeCaller pipeline](https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels), which we used to get our DNA variant calls.
+We assume that VCF files for cohort-level DNA sequencing data is present. There are numerous established pipelines for variant calling on DNA sequencing data. One example includes the [GATK HaplotypeCaller pipeline](https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels), which we used to get our DNA variant calls. Note that our scripts assume that chromosome names in all VCF files begin with ```chr```.
 
 ## Table of contents for major analyses
 
