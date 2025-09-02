@@ -1,6 +1,6 @@
 # Explaining GWAS loci with SpliceAI prioritized variants
 
-This analysis explains fine-mapped GWAS results using SpliceAI prioritized variants from the allele-specific splice junction analysis. This analysis framework can be applied to any fine-mapped GWAS results, we apply it to FinnGen in our paper. Therefore, all scripts are build for FinnGen data and may need to be modified if you want to use them on other GWAS data.
+This analysis explains fine-mapped GWAS results using SpliceAI prioritized variants from the allele-specific splice junction analysis. This analysis framework can be applied to any fine-mapped GWAS results. However, we only apply it to FinnGen in our paper. Therefore, all scripts are built for FinnGen data and may need to be modified if you want to use them on other GWAS data.
 
 ## Prerequisites
 
@@ -62,7 +62,7 @@ options:
 
 **2. Intersect SpliceAI prioritized variants from allele-specific splice junction analysis with FinnGen fine-mapped variants**
 
-Run the ```intersect_allele_specific_variants_with_finngen.py``` to find likely causal splicing variants found by the allele-specific splice junction analysis and prioritized by SpliceAI that affect complex trait risk in FinnGen. This script also uses sjQTL, gnomAD, and GTEx data to annotate variants with their population allele frequency and their sjQTL/GTEx sQTL status. The sjQTL data required for this analysis is from the [sjQTL mapping](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/sjqtl_mapping) analysis.
+Run the ```intersect_allele_specific_variants_with_finngen.py``` to find likely causal splicing variants found by the allele-specific splice junction analysis and prioritized by SpliceAI that affect complex trait risk in FinnGen. This script also uses sjQTL, gnomAD, and GTEx data to annotate variants with their population allele frequency and their sjQTL/GTEx sQTL status. This script requires results from the [Finding allele-specific splice junctions and their associated variants](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants), [sjQTL mapping](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/sjqtl_mapping), [SpliceAI variant prioritization and analysis](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/spliceai_analysis), and [gnomAD allele frequency variant annotation](https://github.com/Xinglab/BDB_paper/tree/main/get_gnomad_af) analyses. See the usage for how to input these results.
 
 Here is the usage of this Python script:
 

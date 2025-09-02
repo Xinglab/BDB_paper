@@ -2,7 +2,7 @@
 Author: David Wu (Xing Lab)
 Date: 2024.08.07
 
-Finds allele-specific splice junction associated SpliceAI variants and intersects them with FinnGen fine-mapped
+Finds allele-specific splice junction associated SpliceAI variants and intersects them with FinnGen fine-mapped results and adds additional gnomAD, sjQTL, and GTEx sQTL annotations
 '''
 
 import argparse

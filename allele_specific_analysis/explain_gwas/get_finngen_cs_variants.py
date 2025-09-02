@@ -22,7 +22,7 @@ def main():
 
     # Add arguments to parser
     parser.add_argument('--finngen_susie_dir', metavar='/path/to/input/directory/containing/all/FinnGen/SUSIE/results', required=True,
-        help='Path to the directory containing FinnGen SUSIE fine-mapping results for each GWAS in FinnGen')
+        help='Path to the directory containing FinnGen SuSiE fine-mapping results for each GWAS in FinnGen')
     parser.add_argument('-o', metavar='/path/to/credible/set/variants/output/file', required=True,
         help='Path to the file to write the information about credible set variants')
 
