@@ -66,7 +66,7 @@ Please refer to the [allele_specific_analysis](https://github.com/Xinglab/BDB_pa
 
 ### 9. Mendelian disease diagnosis analysis
 
-This analysis integrates genetic variant data, lrRNA-seq data, and phenotype data (in the form of [HPO](https://hpo.jax.org/) terms) to find Mendelian disease diganoses in the cohort. This framework can be applied to any dataset (1) that has Mendelian disease patients and (2) has genomic, long-read transcriptomic, and clinical phenotyping data. Because our BDB dataset is enriched in Mendelian disease patients, it is an ideal dataset to apply this framework to. 
+This analysis integrates genetic variant data, lrRNA-seq data, and phenotype data (in the form of [HPO](https://hpo.jax.org/) terms) to find Mendelian disease diganoses caused by splicing mutations in the cohort. This framework can be applied to any dataset (1) that has Mendelian disease patients and (2) has genomic, long-read transcriptomic, and clinical phenotyping data. Because our BDB dataset is enriched in Mendelian disease patients, it is an ideal dataset to apply this framework to.
 
 Please refer to the [genetic_disease_diagnosis](https://github.com/Xinglab/BDB_paper/tree/main/genetic_disease_diagnosis) folder for full details.
 
