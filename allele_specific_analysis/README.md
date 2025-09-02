@@ -8,3 +8,4 @@ Because this section comprises many different analyses, each one will have its o
 
 ### 1. [Finding allele-specific splice junctions and their associated variants](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants)
 ### 2. [sjQTL comparison analysis](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/sjqtl_comparison)
+### 3. [SpliceAI variant prioritization and analysis](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/spliceai_analysis)
