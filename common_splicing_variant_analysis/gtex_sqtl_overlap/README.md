@@ -22,10 +22,12 @@ This analysis compares sjQTLs discovered from lrRNA-seq data to GTEx sQTLs.
 
 ## Databases
 
-* GTEx significant sQTLs (across tissues)
-    * Download them [here](https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/single-tissue-cis-qtl/GTEx_Analysis_v10_sQTL.tar)
-* GTEx all tested sQTLs (across tissues)
-    * Download them [here](https://console.cloud.google.com/storage/browser/gtex-resources/GTEx_Analysis_v10_QTLs/GTEx_Analysis_v10_sQTL_all_associations?pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22))&invt=Abt4kg) 
+* [GTEx](https://gtexportal.org/home/)
+    * GTEx significant sQTLs (across tissues)
+      * Download them [here](https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/single-tissue-cis-qtl/GTEx_Analysis_v10_sQTL.tar)
+    * GTEx all tested sQTLs (across tissues)
+      * Download them [here](https://console.cloud.google.com/storage/browser/gtex-resources/GTEx_Analysis_v10_QTLs/GTEx_Analysis_v10_sQTL_all_associations?pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22))&invt=Abt4kg) 
+    * Note that these are from the GTEx v10 release used in the paper. You may want to find updated files for later releases as they come out.
 
 ## Steps:
 

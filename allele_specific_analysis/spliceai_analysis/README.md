@@ -24,9 +24,9 @@ This analysis runs SpliceAI on allele-specific splice junction associated varian
 
 ## Steps:
 
-**1. Prepare SpliceAI VCF file input**
+**1. Prepare SpliceAI VCF file inputs**
 
-Create new VCF file(s) that collectively contain all variants associated with allele-specific splice junctions found in the [Finding allele-specific splice junctions and their associated variants](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants) analysis. To do this, run ```prepare_for_spliceai.py```. Notice that you will need a VCF header file containing the approriate VCF header for your variant data. Note that this only needs to contain the bare minimum requirements for a VCF header. Because SpliceAI is computationally intensive, the script allows you to create multiple VCF files with a user-specified number of variants to allow for parallelization across compute nodes in a compute cluster. All output VCF files will be written to the user-specified directory. 
+Create new VCF file(s) that collectively contain all variants associated with allele-specific splice junctions found in the [Finding allele-specific splice junctions and their associated variants](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants) analysis. To do this, run ```prepare_for_spliceai.py```. Notice that you will need a VCF header file containing the appropriate VCF header for your variant data. This header file only needs to contain the bare minimum requirements for a VCF header. Because SpliceAI is computationally intensive, the script allows you to create multiple VCF files with a user-specified number of variants to allow for parallelization across compute nodes in a compute cluster. All output VCF files will be written to the user-specified directory. 
 
 Here is the usage of this Python script:
 
@@ -53,9 +53,9 @@ options:
 
 **2. Prepare SpliceAI transcript annotations**
 
-SpliceAI uses transcript annotations. Prepare these annotations using the GENCODE gtf file that was used to perform all other analyses. For the BDB paper, we used GENCODE v44 primary assembly comprehensive gene annotations. 
+SpliceAI uses transcript annotations. You need to prepare these annotations using the GENCODE GTF file that was used to perform all other analyses. For the BDB paper, we used GENCODE v44 primary assembly comprehensive gene annotations. 
 
-To prepare a SpliceAI-compatible transcript annotations file, first clone and install the [SpliceAI-lookup](https://github.com/broadinstitute/SpliceAI-lookup) repository. Then go into the ```SpliceAI-lookup/annotations``` directory and run the script ```generate_transcript_annotation_json.py``` on your GENCODE annotations. Using the output you get, run the script ```convert_gtf_to_SpliceAI_annotation_input_format.py``` to generate the final SpliceAI annotations file. Please see the usage of those scripts for details on how to run them.
+To prepare a SpliceAI-compatible transcript annotations file, first clone and install the [SpliceAI-lookup](https://github.com/broadinstitute/SpliceAI-lookup) repository. Then go into the ```SpliceAI-lookup/annotations``` directory and run the script ```generate_transcript_annotation_json.py``` on your GENCODE annotations. Using the outputs of ```generate_transcript_annotation_json.py```, run the script ```convert_gtf_to_SpliceAI_annotation_input_format.py``` to generate the final SpliceAI annotations file. Please see the usage of these scripts for details on how to run them.
 
 **3. Run SpliceAI**
 
@@ -66,8 +66,6 @@ spliceai -I ***INPUT VCF*** -O ***OUTPUT VCF*** -R ***REFERENCE GENOME FASTA*** 
 ```
 
 After you finish running SpliceAI on all input VCF files, move all output VCF files with SpliceAI annotations into one directory. Make sure nothing else is in this directory.
-
-Note that this step may take some time to finish.
 
 **4. Get SpliceAI scores**
 

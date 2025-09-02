@@ -37,7 +37,6 @@ This analysis colocalizes sjQTL loci with GWAS loci to find splicing explanation
   * [SuSiE fine-mapped results](https://console.cloud.google.com/storage/browser/finngen-public-data-r12/finemap/full/susie?pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22))&inv=1&invt=Ab5SdQ)
     * There are two types of files, those representing results using the default SuSiE coverage (0.95) and those using a more strict SuSiE coverage (0.99). We use the 0.95 cutoff, but feel free to use any of the runs you want. You may have to adjust the code slightly if you are using the more strict SuSiE coverage (0.99) files as they are named differently.
     * Note that these files are for the R12 (Nov 2024) release used in the paper. You may want to find updated summary statistics files for later releases as they come out.
-
 * [GWAS Catalog](https://www.ebi.ac.uk/gwas/home)
   * [All significant GWAS associations](https://www.ebi.ac.uk/gwas/api/search/downloads/alternative)
   * [Trait mappings metadata file](https://www.ebi.ac.uk/gwas/api/search/downloads/trait_mappings)
