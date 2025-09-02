@@ -26,6 +26,8 @@ This analysis compares the splicing-associated variants found by the sjQTL analy
 
 Run the ```compare_sjqtl_and_as_analysis.py``` script to perform the comparison between sjQTLs and allele-specific splice junction associated variants. You will need to output from the [sjQTL mapping](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/sjqtl_mapping), [Finding allele-specific splice junctions and their associated variants](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants), and [gnomAD allele frequency variant annotation](https://github.com/Xinglab/BDB_paper/tree/main/get_gnomad_af) analyses. See the usage of the script for details.
 
+This script will output variants found in both analyses, along with their population allele frequencies. This can be used for downstream comparison analysis. 
+
 Here is the usage of this Python script:
 
 ```

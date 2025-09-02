@@ -64,6 +64,10 @@ This analysis uses allele-specific splice junction analysis to discover, for eac
 
 Please refer to the [allele_specific_analysis](https://github.com/Xinglab/BDB_paper/tree/main/allele_specific_analysis) folder for full details.
 
+## Computational Resources
+
+We were lucky to have access to a powerful computational cluster to perform these analyses on our dataset. Some of the analyses require a significant level of computational power to complete. Some of our scripts may not be optimized for computational efficiency, and we may improve them in the future.
+
 ## Issues
 
 For questions/concerns/bugs feel free to open an issue in this repository. We will get back to you as soon as possible. 
