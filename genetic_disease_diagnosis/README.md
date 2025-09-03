@@ -395,6 +395,26 @@ Patient | Gene | AMELIE Rank | Splice Junction | Mean Population Usage | Sample 
 --- | ---
 Patient | Patient that the diagnosis has been made in
 Gene | Causal gene of the underlying diagnosis
+AMELIE Rank | AMELIE gene ranking (out of all genes input into AMELIE analysis)
+Splice Junction | Splice junction that was abberantly spliced in patient
+Mean Population Usage | Mean splice junction usage in the rest of the cohort
+Sample Usage | Splice junction usage in the patient
+p_value | Beta-binomial outlier p value of patient's splice junction usage compared to rest of cohort
+p_adj | FDR corrected p value
+Patient Sex | Sex of patient
+Variant | Variant in patient that was proximal and potentially causative of the patient's splice junction outlier
+Patient Copies | Dosage of variant in patient
+Father Copies | Dosage of variant in patient's father
+Mother Copies | Dosage of variant in patient's mother
+Patient Phase | Phase of variant in patient
+Pathogenic Variant(s) | All patient ClinVar pathogenic/likely pathogenic variants in the gene
+Pathogenic Variant(s) Patient Copies | Dosage of pathogenic variant(s) in patient
+Pathogenic Variant(s) Father Copies | Dosage of pathogenic variant(s) in patient's father
+Pathogenic Variant(s) Mother Copies | Dosage of pathogenic variant(s) in patient's mother
+Pathogenic Variant(s) Patient Phase | Phase of pathogenic variant(s) in patient
+Variant Distance to Splice Junction | Distance (bp) of variant in the Variant column to splice junction
+OMIM Disease Names | Disease(s) patient is being diagnosed with
+OMIM Inheritances | Inheritance(s) of disease(s) patient is being diagnosed with
 
 Case 1: Au-Kline diagnosis
 
