@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This is a script designed to take in a GTF containing ESPRESSO quantified transcripts, and filter the transcripts to those that are novel.
 Novel transcripts are defined to not be in the gencode annotation and discovered by ESPRESSO. The purpose of this script is to 

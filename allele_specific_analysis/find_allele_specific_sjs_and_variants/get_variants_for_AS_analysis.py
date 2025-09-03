@@ -1,8 +1,8 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
-This script enumerates all heterzygous variants in a vcf file
+This script enumerates all heterozygous variants in a vcf file
 '''
 
 

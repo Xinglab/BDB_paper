@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This is a script designed to take as input the annotated vcf with gnomad AF values from annovar and aggregate them 
 into a single tsv file mapping variants to their gnomad AF values (both genome and exome)

@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This script collects SpliceAI scores for variants run through SpliceAI 
 '''

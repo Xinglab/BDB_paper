@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This is a script designed to compare the variants found by longcallR on long read RNA seq data
 from a sample with WGS data from a panel of samples. This script requires bcftools. Our script will produce

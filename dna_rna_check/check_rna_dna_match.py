@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This is a script designed to check the best match WGS sample for a long read RNA seq sample 
 using the output of find_common_variants_rna_dna.py. For each long read RNA sample, prints out 

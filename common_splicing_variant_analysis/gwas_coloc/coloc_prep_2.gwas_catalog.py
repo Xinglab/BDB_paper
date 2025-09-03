@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 Given the outputs of coloc_prep_1.gwas_catalog.py, create input files that will be used to run coloc
 

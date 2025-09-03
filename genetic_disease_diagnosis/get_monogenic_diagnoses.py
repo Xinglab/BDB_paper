@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This is a script designed to find potential monogenic disease diagnoses of patients with long read RNA sequencing,
 trio whole genome sequencing, and phenotype data available.

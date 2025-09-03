@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This script prepares the variants in the output of postprocess_as_sj_usage_results.py into VCF
 files that are compatible with SpliceAI 

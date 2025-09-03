@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 Given a list of (variant, sj, gene) pairs, find the class of alternative splicing event that
 the variant induces in the gene

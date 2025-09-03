@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This script compares allele-specific splice junction associated splicing variants with sjQTL variants
 '''

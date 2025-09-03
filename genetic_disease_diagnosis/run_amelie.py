@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This is a script designed to run AMELIE on a set of specified genes for a particular sample with known HPO phenotypes.
 The output of this script is a tsv file with the AMELIE score of each gene, and it its sorted so the most likely genes 

@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This is a script designed to collate the results of splice junction quantification into a splice junction usage matrix.
 It also associates each quantifed splice junction to gene(s).

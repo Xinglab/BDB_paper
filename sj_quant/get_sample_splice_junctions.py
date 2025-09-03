@@ -1,6 +1,6 @@
 '''
 Author: David Wu and Robert Wang (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This is a script designed to extract unique splice junctions in a BAM file of long-read RNA sequencing read alignments.
 Our script will produce a tab-separated file with the following pieces of information:

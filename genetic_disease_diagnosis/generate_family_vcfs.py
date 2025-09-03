@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This is a script designed to split a vcf containing all sample and their parents into either single, duo, or trio VCFs with each VCF
 containing information on one sample and their parents (if available). The name of each output vcf will be the value found in the "family_id"

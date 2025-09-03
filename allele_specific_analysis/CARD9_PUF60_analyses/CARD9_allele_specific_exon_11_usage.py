@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This script quantifies the read level usage of CARD9 exon 11 between two haplotypes of the same sample
 and tests if there is a difference in usage between the two haplotypes.

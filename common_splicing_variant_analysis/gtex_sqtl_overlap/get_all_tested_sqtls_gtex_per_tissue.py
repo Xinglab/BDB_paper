@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 Given the a parquet file containing all sQTL associations for a particular tissue, make a txt file containing that information
 

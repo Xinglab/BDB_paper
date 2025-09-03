@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 Given a set of sjQTLs from long read data and sQTLs from GTEx, find the overlap and nonoverlap
 

@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 Splits sjQTL results by splice junction in preparation for fine-mapping
 '''

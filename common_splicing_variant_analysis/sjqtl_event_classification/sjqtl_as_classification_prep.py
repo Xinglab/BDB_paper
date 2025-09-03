@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 Given a list of SUSIE filtered independent sjQTL signals (represented by one variant)
 and ESPRESSO outputs, generate a file containing triplets of (variant, sj, gene) pairs

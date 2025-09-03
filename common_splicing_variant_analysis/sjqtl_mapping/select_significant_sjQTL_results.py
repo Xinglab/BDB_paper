@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This script filters the sjQTL results to those that we consider significant. Significance is defined to be those results that have
 an FDR below a user defined threshold (default: 0.05) and also have an effect size that is above a user defined threshold (default: 0.05). 

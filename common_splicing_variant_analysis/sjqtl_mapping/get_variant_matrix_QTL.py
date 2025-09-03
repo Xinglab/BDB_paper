@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This is a script designed to read in a VCF files representing variants from samples and generate a tsv file
 tsv file with rows as variants and columns as samples, which each entry specifying the number of copies of 

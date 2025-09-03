@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2024.08.07
+Date: 2025.07.15
 
 This is a script designed to read in VCF files representing variants from samples and their parents (if available) and generate a tsv file
 containing a mapping between each variant and sample describing how many copies of that variant, reference sequence,
