@@ -1,6 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
+# Author: David Wu (Xing Lab)
+# Date: 2025.07.15
 
 usage() {
    echo "Usage: $0 -i input_file -sj splice_junction --vcf_dir vcf_directory -o output_directory"

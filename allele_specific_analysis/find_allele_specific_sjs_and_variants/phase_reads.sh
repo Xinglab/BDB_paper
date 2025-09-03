@@ -1,6 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
+# Author: David Wu (Xing Lab)
+# Date: 2025.07.15
+
 # Function to display usage information
 usage() {
     echo "Usage: $0 [-h] -v <vcf_path> -b <rnaseq_bam> -f <reference_fasta> -s <gencode_splice_bed> -n <sample_name> [-t <threads>]"
