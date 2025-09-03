@@ -2,7 +2,7 @@
 Author: David Wu (Xing Lab)
 Date: 2025.07.15
 
-This is a script designed to find potential monogenic disease diagnoses of patients with long read RNA sequencing,
+This is a script designed to find potential monogenic disease diagnoses caused by splicing mutations in patients with long read RNA sequencing,
 trio whole genome sequencing, and phenotype data available.
 
 Our script will produce a tab-separated file with the following pieces of information:
@@ -149,7 +149,7 @@ def fitstart(data):
 
 
 def main():
-    message = """Finds potential monogenic disease diagnoses of samples in a population given their long-read RNA seq data,
+    message = """Finds potential monogenic disease diagnoses caused by splicing mutations of samples in a population given their long-read RNA seq data,
                  population level long-read RNA seq data, genome sequencing, and phenotype information."""
     parser = argparse.ArgumentParser(description=message)
 
