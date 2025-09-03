@@ -379,9 +379,16 @@ ENSG00000198763	4536
 
 Example output file:
 
-Patient | Gene | AMELIE Rank | Splice Junction | Mean Population Usage | Sample Usage | Sample Counts | p_value | p_adj | Patient Sex | Variant | Patient Copies | Father Copies | Mother Copies | Patient Phase | Pathogenic Variant(s) | Pathogenic Variant(s) Patient Copies | Pathogenic Variant(s) Father Copies | Pathogenic Variant(s) Mother Copies | Pathogenic Variant(s) Patient Phase | OMIM Disease IDs | OMIM Disease Names | OMIM Inheritances
+Patient | Gene | AMELIE Rank | Splice Junction | Mean Population Usage | Sample Usage | p_value | p_adj | Patient Sex | Variant | Patient Copies | Father Copies | Mother Copies | Patient Phase | Pathogenic Variant(s) | Pathogenic Variant(s) Patient Copies | Pathogenic Variant(s) Father Copies | Pathogenic Variant(s) Mother Copies | Pathogenic Variant(s) Patient Phase | OMIM Disease IDs | OMIM Disease Names | OMIM Inheritances
+--- | --- | --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | --- | --- |--- |--- |--- |--- |--- |--- |--- |
+Patient | Gene | AMELIE Rank | Splice Junction | Mean Population Usage | Sample Usage | p_value | p_adj | Patient Sex | Variant | Patient Copies | Father Copies | Mother Copies | Patient Phase | Pathogenic Variant(s) | Pathogenic Variant(s) Patient Copies | Pathogenic Variant(s) Father Copies | Pathogenic Variant(s) Mother Copies | Pathogenic Variant(s) Patient Phase | OMIM Disease IDs | OMIM Disease Names | OMIM Inheritances
+
 
 Patient | Gene | AMELIE Rank | Splice Junction | Mean Population Usage
+
+Attempt | #1 | #2 | #3 | #4 | #5 | #6 | #7 | #8 | #9 | #10 | #11
+--- | --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |---
+Seconds | 301 | 283 | 290 | 286 | 289 | 285 | 287 | 287 | 272 | 276 | 269
 
 Example output file explanation:
 
