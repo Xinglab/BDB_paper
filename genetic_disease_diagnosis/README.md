@@ -382,9 +382,7 @@ Example output file:
 Patient | Gene | AMELIE Rank | Splice Junction | Mean Population Usage | Sample Usage | p_value | p_adj | Patient Sex | Variant | Patient Copies | Father Copies | Mother Copies | Patient Phase | Pathogenic Variant(s) | Pathogenic Variant(s) Patient Copies | Pathogenic Variant(s) Father Copies | Pathogenic Variant(s) Mother Copies | Pathogenic Variant(s) Patient Phase | Variant Distance to Splice Junction | OMIM Disease Names | OMIM Inheritances
 --- | --- | --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | --- | --- |--- |--- |--- |--- |--- |--- |--- |
 1263537 | ENSG00000165119 | 10 | chr9_83970820_83970896_- | 0.8949 | 0.3641 | 4.58E-36 | 1.43E-34 | Male | chr9:83970896:C:T | 1 | 0 | 0 | 0 | N/A | N/A | N/A | N/A | N/A | 0 | Au-Kline syndrome | Autosomal dominant
---- | --- | --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | --- | --- |--- |--- |--- |--- |--- |--- |--- |
 1263537 | ENSG00000165119 | 10 | chr9_83970913_83971272_- | 0.9502 | 0.8029 | 2.82E-09 | 7.43E-08 | Male | chr9:83970896:C:T | 1 | 0 | 0 | 0 | N/A | N/A | N/A | N/A | N/A | 17 | Au-Kline syndrome | Autosomal dominant
---- | --- | --- | --- | --- |--- |--- |--- |--- |--- |--- |--- |--- | --- | --- |--- |--- |--- |--- |--- |--- |--- |
 
 
 Example output file explanation:
