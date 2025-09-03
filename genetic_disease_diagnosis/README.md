@@ -379,8 +379,9 @@ ENSG00000198763	4536
 
 Example output file:
 
-Patient | Gene | AMELIE Rank | Splice Junction | Fit Alpha | Fit Beta | Outlier Direction | Mean Population Usage | Sample Usage | Sample Counts | p_value | p_adj | Patient Sex | Variant | Patient Copies | Father Copies | Mother Copies | Patient Phase | Pathogenic Variant(s) | Pathogenic Variant(s) Patient Copies | Pathogenic Variant(s) Father Copies | Pathogenic Variant(s) Mother Copies | Pathogenic Variant(s) Patient Phase | Variant Distance to Splice Junction | OMIM Disease IDs | OMIM Disease Names | OMIM Inheritances
-- | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | -
+Patient | Gene | AMELIE Rank | Splice Junction | Mean Population Usage | Sample Usage | Sample Counts | p_value | p_adj | Patient Sex | Variant | Patient Copies | Father Copies | Mother Copies | Patient Phase | Pathogenic Variant(s) | Pathogenic Variant(s) Patient Copies | Pathogenic Variant(s) Father Copies | Pathogenic Variant(s) Mother Copies | Pathogenic Variant(s) Patient Phase | OMIM Disease IDs | OMIM Disease Names | OMIM Inheritances
+
+Patient | Gene | AMELIE Rank | Splice Junction | Mean Population Usage
 
 Example output file explanation:
 
