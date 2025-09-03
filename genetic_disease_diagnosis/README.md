@@ -387,7 +387,7 @@ Patient | Gene | AMELIE Rank | Splice Junction | Mean Population Usage | Sample 
 976682 | ENSG00000168944 | 265 | chr5_123382890_123382985_- | 0.9816 | 0.88 | 0.000872089 | 0.00438239 | Female | chr5:123382638:A:G | 1 | 0 | 1 | 1 | N/A | N/A | N/A | N/A | N/A | 252 | Joubert syndrome 31;Short-rib thoracic dysplasia 13 with or without polydactyly | Autosomal recessive,Autosomal recessive
 976682 | ENSG00000168944 | 265 | chr5_123382890_123382985_- | 0.9816 | 0.88 | 0.000872089 | 0.00438239 | Female | chr5:123383088:A:G | 1 | 1 | 0 | 0 | N/A | N/A | N/A | N/A | N/A | 103 | Joubert syndrome 31;Short-rib thoracic dysplasia 13 with or without polydactyly | Autosomal recessive,Autosomal recessive
 
-**Example output file explanation**
+## Example output file explanation**
 
 ### Explanation of columns
 
