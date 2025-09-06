@@ -83,6 +83,9 @@ def main():
     # FDR correction
     final_df['Adjusted P Value'] = list(statsmodels.stats.multitest.fdrcorrection([pval for pval in final_df['P Value']]))[1]
 
+    # Reorder columns
+    final_df = final_df[['Variant', 'Splice Junction', 'Gene(s)', '# Homozygous Ref', '# Heterozygous', '# Homozygous Alt', 'Normalized Coefficient', 'Normalized Coefficient SE', 'Unnormalized Coefficient', 'Unnormalized Coefficient SE', 'Absolute Unnormalized Coefficient', 'P Value', 'Adjusted P Value']]
+
     # Write to output file
     final_df.to_csv(outfile, sep='\t', index=False)
 
