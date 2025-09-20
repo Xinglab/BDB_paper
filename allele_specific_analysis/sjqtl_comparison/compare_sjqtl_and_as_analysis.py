@@ -119,14 +119,15 @@ def main():
 
     # Open output file and write header line
     output = open(sjQTL_ASSA_comparison_output_file, 'w+')
-    output.write(f"Splice Junction\tVariant\tDirection\tDiscovered by sjQTL analysis?\tDiscovered by allele-specific splicing analysis?\n")
+    output.write(f"Splice Junction\tVariant\tDirection\tDiscoverable by allele-specific splicing analysis?\tDiscovered by sjQTL analysis?\tDiscovered by allele-specific splicing analysis?\n")
     
     # For each triplet discovered by either analysis, write its info to output file
     for sj, variant, direction in tqdm(all_triplets_to_consider):
         triplet = (sj, variant, direction)
         sjqtl_found = "Yes" if triplet in sjqtl_variant_sj_pairs_all else "No"
         assa_found = "Yes" if triplet in as_sj_usage_variant_sj_pairs else "No"
-        output.write(f"{sj}\t{variant}\t{direction}\t{sjqtl_found}\t{assa_found}\n")
+        assa_findable_sjqtl_triplets = "Yes" if triplet in sjqtl_variant_sj_pairs else "No"
+        output.write(f"{sj}\t{variant}\t{direction}\t{assa_findable_sjqtl_triplets}\t{sjqtl_found}\t{assa_found}\n")
     output.close()
 
     print(f"Writing gnomad annotations to {gnomad_output_file}...")

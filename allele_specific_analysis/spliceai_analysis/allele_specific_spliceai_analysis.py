@@ -64,8 +64,8 @@ def main():
         help='TSV mapping ensembl ids to gene symbols')
     parser.add_argument('-spliceai_annotations', metavar='/path/to/spliceai/annotations/file', required=True,
         help='Output of get_spliceai_scores.py')
-    #parser.add_argument('-o', metavar='/path/to/output/file', required=True,
-    #    help='Output file containing sample to gene to sj to variant mappings representing splice junctions that are allele-specific in that sample that have splicing mutations')
+    parser.add_argument('-o', metavar='/path/to/output/file', required=True,
+        help='Output file containing sample to gene to sj to variant mappings representing splice junctions that are allele-specific in that sample that have splicing mutations')
     parser.add_argument('--spliceai_score_threshold', metavar='SPLICEAI_SCORE_THRESHOLD', default=0.1, type=check_0_to_1_input(float),
         help='SpliceAI score to consider a variant as splice-altering (default: 0.1)')
 
@@ -76,7 +76,7 @@ def main():
     ensembl_id_to_gene_symbol_file = args.gene_id_to_symbol
     spliceai_annotations_file = args.spliceai_annotations
     SPLICEAI_SCORE_THRESHOLD = args.spliceai_score_threshold
-    #output_file = args.o
+    output_file = args.o
     
     print(f"SpliceAI score threshold: {SPLICEAI_SCORE_THRESHOLD}")
     print()
@@ -176,7 +176,7 @@ def main():
     multiple_variants_counter = 0
     multiple_variants_same_haplotype = 0
     multiple_variants_different_haplotype = 0
-    event_type_to_patient_gene_pair_to_df = collections.defaultdict(dict)
+    patient_gene_pair_to_event_type = dict()
     for patient in tqdm(patient_to_gene_to_df):
         for gene in patient_to_gene_to_df[patient]:
             # Unique-ify variants
@@ -186,7 +186,7 @@ def main():
                     # Only one splicing variant in gene
                     all_counter += 1
                     single_variant_counter += 1
-                    event_type_to_patient_gene_pair_to_df['Single Variant'][(patient, gene)] = df
+                    patient_gene_pair_to_event_type[(patient, gene)] = 'Single Variant'
                 else:
                     # If multiple variants, determine whether or not gene has more than one variant on one haplotype and if it has more
                     # one or more variants on both haplotypes
@@ -195,18 +195,21 @@ def main():
                     all_phases_list = list(df['Variant Phase'])
                     if len(set(all_phases_list)) > 1:
                         multiple_variants_different_haplotype += 1
-                        event_type_to_patient_gene_pair_to_df['Multiple Variants Different Haplotype'][(patient, gene)] = df
+                        patient_gene_pair_to_event_type[(patient, gene)] = 'Multiple Variants Different Haplotype'
                     num_hap_1 = len([element for element in all_phases_list if element == 0])
                     num_hap_2 = len([element for element in all_phases_list if element == 1])
                     if num_hap_1 > 1 or num_hap_2 > 1:
                         multiple_variants_same_haplotype += 1
-                        event_type_to_patient_gene_pair_to_df['Multiple Variants Same Haplotype'][(patient, gene)] = df
-
+                        patient_gene_pair_to_event_type[(patient, gene)] = 'Multiple Variants Same Haplotype'
                     if len(set(all_phases_list)) > 1 and (num_hap_1 > 1 or num_hap_2 > 1):
                         multiple_variants_same_haplotype_and_multiple_variants_different_haplotype += 1
-                        event_type_to_patient_gene_pair_to_df['Multiple Variants Same Haplotype and Multiple Variants Different Haplotype'][(patient, gene)] = df
+                        patient_gene_pair_to_event_type[(patient, gene)] = 'Multiple Variants Same Haplotype and Multiple Variants Different Haplotype'
             else:
                 assert False
+
+    # Write output file
+    as_sj_results_filtered_df['Classification'] = [patient_gene_pair_to_event_type[(patient, gene)] for patient, gene in zip(as_sj_results_filtered_df['Sample'], as_sj_results_filtered_df['Gene'])]
+    as_sj_results_filtered_df.to_csv(output_file, sep='\t', index=False)
 
     print(f"Number of (sample, gene) pairs with 1 or more SpliceAI splicing variants: {all_counter}")
     print(f"Number of (sample, gene) pairs with 1 SpliceAI splicing variant: {single_variant_counter}")
