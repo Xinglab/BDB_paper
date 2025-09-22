@@ -27,6 +27,8 @@ def main():
         help='Path to directory containing significant GTEx sQTLs parquet files and files generated from get_all_tested_sqtls_gtex_per_tissue.py')
     parser.add_argument('-sj_to_genes_file', metavar='/path/to/sj/to/genes/file', required=True,
         help='Path to the splice junction to gene file mapping produced by quantify_splice_junction_usage.counts.py')
+    parser.add_argument('-o', metavar='/path/to/output/file', required=True,
+        help='Output TSV file to write results to')
 
     # Parse command-line arguments
     args = parser.parse_args()
@@ -35,11 +37,11 @@ def main():
     sig_sjQTLs_file = args.sig_sjQTLs
     gtex_dir = args.gtex_data_dir
     sj_to_genes_file = args.sj_to_genes_file
+    output_file = args.o
 
     # Read in significant GTEx sQTLs
     print("Getting significant GTEx sQTLs...")
-    gene_to_significant_sqtls = collections.defaultdict(set)
-    tissue_to_signficiant_sqtls = dict()
+    gtex_sig_gene_variant_pairs_to_tissues = collections.defaultdict(set)
     gtex_sig_gene_variant_pairs = set()
     significant_sqtl_files = [gtex_dir + '/' + element for element in os.listdir(gtex_dir) if element.endswith('.signif_pairs.parquet')]
     for significant_sqtl_file in tqdm(significant_sqtl_files):
@@ -48,10 +50,9 @@ def main():
         df['Variant'] = [':'.join(element.split('_')[:-1]) for element in df['variant_id']]
         df['Gene'] = [element.split('.')[0] for element in df['gene_id']]
         significant_variants = set(df['Variant'])
-        tissue_to_signficiant_sqtls[tissue] = significant_variants
         for variant, gene in zip(df['Variant'], df['Gene']):
-            gene_to_significant_sqtls[gene].add(variant)
             gtex_sig_gene_variant_pairs.add((gene, variant))
+            gtex_sig_gene_variant_pairs_to_tissues[(gene, variant)].add(tissue)
 
     # Read in all GTEx sQTL associations
     print("Getting all GTEx tested sQTLs...")
@@ -97,6 +98,27 @@ def main():
         sj = row[2]
         for gene in sj_to_genes[sj]:
             sjqtl_sig_gene_variant_pairs.add((gene, sjqtl))
+
+    # Write to ouput file
+    print("Writing to output file...")
+    output_fd = open(output_file, 'w+')
+    output_fd.write("Variant\tGene\tSignificant sjQTL?\tSignificant in these GTEx Tissues\n")
+    for pair in tqdm(gtex_sig_gene_variant_pairs | sjqtl_sig_gene_variant_pairs):
+        gene, variant = pair
+        output_fd.write(f"{gene}\t{variant}\t")
+        if pair in sjqtl_sig_gene_variant_pairs:
+            output_fd.write(f"Yes\t")
+        else:
+            output_fd.write(f"No\t")
+
+        if pair in gtex_sig_gene_variant_pairs_to_tissues:
+            output_fd.write(f"{sorted(gtex_sig_gene_variant_pairs_to_tissues[pair].join(','))}\t")
+        elif variant not in gtex_gene_to_variants_tested[gene]:
+            output_fd.write(f"Not tested in GTEx\t")
+        else:
+            output_fd.write(f"Not significant in any GTEx tissue\t")
+        output_fd.write('\n')
+    output_fd.close()
 
     # Get common genes in GTEx and sjQTL analysis
     print("Perform variant analysis per tissue and for all tissues...")
