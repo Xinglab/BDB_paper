@@ -59,10 +59,8 @@ With the output of the previous step and all signficiant GTEx sQTLs, run the scr
 Here is the usage of this python script:
 
 ```
-usage: get_gtex_sQTL_overlap.py [-h] -all_sjQTLs /path/to/all/sjQTLs/data
-                                -sig_sjQTLs /path/to/significant/sjQTLs/data
-                                -gtex_data_dir /path/to/GTEx/dir
-                                -sj_to_genes_file /path/to/sj/to/genes/file
+usage: get_gtex_sQTL_overlap.py [-h] -all_sjQTLs /path/to/all/sjQTLs/data -sig_sjQTLs /path/to/significant/sjQTLs/data -gtex_data_dir /path/to/GTEx/dir
+                                -sj_to_genes_file /path/to/sj/to/genes/file -o /path/to/output/file
 
 Find overlap and nonoverlap between long-read sjQTLs and GTEx sQTLs
 
@@ -71,14 +69,13 @@ options:
   -all_sjQTLs /path/to/all/sjQTLs/data
                         Path to the output of collate_QTL_results.py representing all tested sjQTLs
   -sig_sjQTLs /path/to/significant/sjQTLs/data
-                        Path to the output of select_significant_sjQTL_results.py representing signficiant
-                        sjQTLs
+                        Path to the output of select_significant_sjQTL_results.py representing signficiant sjQTLs
   -gtex_data_dir /path/to/GTEx/dir
-                        Path to directory containing significant GTEx sQTLs parquet files and files
-                        generated from get_all_tested_sqtls_gtex_per_tissue.py
+                        Path to directory containing significant GTEx sQTLs parquet files and files generated from get_all_tested_sqtls_gtex_per_tissue.py
   -sj_to_genes_file /path/to/sj/to/genes/file
-                        Path to the splice junction to gene file mapping produced by
-                        quantify_splice_junction_usage.counts.py
+                        Path to the splice junction to gene file mapping produced by quantify_splice_junction_usage.counts.py
+  -o /path/to/output/file
+                        Output TSV file to write results to
 ```
 
-This script will print sjQTL and GTEx sQTL overlap information per tissue and across all tissues.
+This script will print sjQTL and GTEx sQTL overlap information per tissue and across all tissues. It will also write the union of the GTEx sQTL and sjQTL results to the file specified by the ```-o``` option with information about which analysis that particular sQTL/sjQTL was significant in. 
