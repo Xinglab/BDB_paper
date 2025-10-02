@@ -112,7 +112,7 @@ def main():
             output_fd.write(f"No\t")
 
         if pair in gtex_sig_gene_variant_pairs_to_tissues:
-            output_fd.write(f"{sorted(gtex_sig_gene_variant_pairs_to_tissues[pair].join(','))}\t")
+            output_fd.write(f"{sorted(gtex_sig_gene_variant_pairs_to_tissues[pair]).join(',')}\t")
         elif variant not in gtex_gene_to_variants_tested[gene]:
             output_fd.write(f"Not tested in GTEx\t")
         else:
