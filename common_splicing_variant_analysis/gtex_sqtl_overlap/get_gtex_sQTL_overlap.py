@@ -45,7 +45,7 @@ def main():
     gtex_sig_gene_variant_pairs = set()
     significant_sqtl_files = [gtex_dir + '/' + element for element in os.listdir(gtex_dir) if element.endswith('.signif_pairs.parquet')]
     for significant_sqtl_file in tqdm(significant_sqtl_files):
-        tissue = significant_sqtl_file.split('.')[0]
+        tissue = significant_sqtl_file.split('.')[0].split('/')[-1]
         df = pd.read_parquet(significant_sqtl_file)
         df['Variant'] = [':'.join(element.split('_')[:-1]) for element in df['variant_id']]
         df['Gene'] = [element.split('.')[0] for element in df['gene_id']]
@@ -105,7 +105,7 @@ def main():
     output_fd.write("Variant\tGene\tSignificant sjQTL?\tSignificant in these GTEx Tissues\n")
     for pair in tqdm(gtex_sig_gene_variant_pairs | sjqtl_sig_gene_variant_pairs):
         gene, variant = pair
-        output_fd.write(f"{gene}\t{variant}\t")
+        output_fd.write(f"{variant}\t{gene}\t")
         if pair in sjqtl_sig_gene_variant_pairs:
             output_fd.write(f"Yes\t")
         else:
