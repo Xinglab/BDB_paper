@@ -2,7 +2,7 @@
 Author: David Wu (Xing Lab)
 Date: 2025.07.15
 
-This is a script designed to read in a VCF files representing variants from samples and generate a tsv file
+This is a script designed to read in VCF files representing variants from samples and generate a tsv file
 tsv file with rows as variants and columns as samples, which each entry specifying the number of copies of 
 the corresponding sample has for that corresponding variant. Notably, if for variant X a sample B has another variant C
 that overlaps in position with variant X, that sample's entry for variant X will be NaN. 
