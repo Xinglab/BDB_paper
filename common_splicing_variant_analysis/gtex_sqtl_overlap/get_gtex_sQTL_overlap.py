@@ -26,7 +26,7 @@ def main():
     parser.add_argument('-gtex_data_dir', metavar='/path/to/GTEx/dir', required=True,
         help='Path to directory containing significant GTEx sQTLs parquet files and files generated from get_all_tested_sqtls_gtex_per_tissue.py')
     parser.add_argument('-sj_to_genes_file', metavar='/path/to/sj/to/genes/file', required=True,
-        help='Path to the splice junction to gene file mapping produced by quantify_splice_junction_usage.counts.py')
+        help='Path to the splice junction to gene file mapping produced by make_splice_junction_usage_matrix.counts.py')
     parser.add_argument('-o', metavar='/path/to/output/file', required=True,
         help='Output TSV file to write results to')
 
