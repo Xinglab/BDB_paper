@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2025.07.15
+Date: 2024.08.07
 
 Splits sjQTL results by splice junction in preparation for fine-mapping
 '''
@@ -41,7 +41,7 @@ def main():
         help='Directory to write results to')
     parser.add_argument('--FDR_THRESH', metavar='FDR_THRESHOLD', default=0.05, type=check_0_to_1_input(float),
         help='FDR value to consider associated significant (default: 0.05)')
-    parser.add_argument('--EFFECT_SIZE_THRESH', metavar='EFFECT_SIZE_THRESHOLD', default=0.05, type=check_0_to_1_input(float),
+    parser.add_argument('--EFFECT_SIZE_THRESH', metavar='Effect Size Threshold', default=0.05, type=check_0_to_1_input(float),
         help='Minimum absolute effect size of a variant to consider association significant (default: 0.05)')
 
     # Parse command-line arguments
@@ -82,9 +82,9 @@ def main():
             tokens = line.split('\t')
 
             # Extract different types of sample counts from specific columns
-            hom_ref_samples = int(tokens[2])  # Homozygous reference samples
-            het_samples = int(tokens[3])      # Heterozygous samples
-            hom_alt_samples = int(tokens[4])  # Homozygous alternate samples
+            hom_ref_samples = int(tokens[3])  # Homozygous reference samples
+            het_samples = int(tokens[4])      # Heterozygous samples
+            hom_alt_samples = int(tokens[5])  # Homozygous alternate samples
 
             # Calculate total number of samples across all categories
             total_samples = hom_ref_samples + het_samples + hom_alt_samples
@@ -98,7 +98,7 @@ def main():
             fdrs.append(fdr)
 
             # Extract effect size from the second to last column and convert to float
-            effect_size = float(tokens[-2])
+            effect_size = float(tokens[-3])
             effect_sizes.append(effect_size)
 
         assert len(fdrs) == len(effect_sizes)
@@ -114,40 +114,29 @@ def main():
 
         # If splice junction has >= 1 variant association, write its results to the output
         if sj_signficiant:
-            # Contains the final data to write to the output file
             sj_lines_final = list()
-            # Iterate over all association tests performed for the splice junction
             for line in sj_to_lines[sj]:
-                # Get the number of samples used in this particular association
                 tokens = line.split('\t')
-                hom_ref = int(tokens[2])
-                het = int(tokens[3])
-                hom_alt = int(tokens[4])
+                hom_ref = int(tokens[3])
+                het = int(tokens[4])
+                hom_alt = int(tokens[5])
                 total_samples = hom_ref + het + hom_alt
                 if total_samples > max_samples:
                     assert False
                 elif total_samples == max_samples:
-                    # If the number of samples used in this association was the maximum number of samples
-                    # used in any association for this splice junction, no correction of the coefficient's SE is necessary
                     sj_lines_final.append(line)
                 else:
-                    # If the number of samples used in this asociation was less than maximum number of samples 
-                    # used in any association for this splice junction, we need to correct the coefficient's SE to inflate it
-
-                    # Perform correction
-                    se = float(tokens[6])
+                    se = float(tokens[7])
                     new_se = se * math.sqrt(max_samples / total_samples)
-                    tokens[6] = str(new_se)
+                    tokens[7] = str(new_se)
                     new_line = '\t'.join(tokens)
-                    sj_lines_final.append(new_line + "\n")
+                    sj_lines_final.append(new_line)
 
-            # Write the final summary statistics (corrected) to the output dir
             with open(f"{output_dir}/{sj}.tsv", 'w+') as f:
                 f.write(header)
                 for line in sj_lines_final:
-                    f.write(line)
+                    f.write(f"{line}\n")
 
-            # Write the maximum number of samples used in any association for this splice junction to the output dir
             with open(f"{output_dir}/{sj}.sample_counts.txt", 'w+') as f:
                 f.write(f"{max_samples}\n")
 

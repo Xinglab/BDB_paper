@@ -1,6 +1,6 @@
 '''
 Author: David Wu (Xing Lab)
-Date: 2025.07.15
+Date: 2024.10.16
 
 This is a script designed to extract unique splice junctions and their respective
 read counts in two haplotype BAM files of long-read RNA sequencing read alignments from a single individual.
@@ -129,9 +129,12 @@ def merge(intervals):
 # Function that, given a bam file (from hap1 or hap2, given by the hap argument), a minimim MAPQ value, a NCLS dictionary, and a set of splice
 # junctions, quantifies the usage counts of those splice junctions in reads with MAPQ >= the minimum MAPQ in the bam and stores the splice
 # junction usage counts in sj2Count and retained intron counts in sjRetainedCount
-def quantify_splice_junctions(bam, fasta, MIN_MAPQ, splice_junctions, chrom_to_strand_to_splice_junction_lookup, sj2Count, sjRetainedCount, hap):
+def quantify_splice_junctions(bam, fasta, MIN_MAPQ, splice_junctions, chrom_to_strand_to_splice_junction_lookup, sj2reads, sjEnd2reads, sjRetained2reads, hap):
     # Open bam file for reading
     samfile = pysam.AlignmentFile(bam, 'rb')
+
+    # Initialize read id counter variable
+    read_id = 0
 
     # Iterate over all alignments in samfile
     for read in tqdm(samfile.fetch(), total=samfile.count()):
@@ -164,13 +167,15 @@ def quantify_splice_junctions(bam, fasta, MIN_MAPQ, splice_junctions, chrom_to_s
                     # Get the strand of the read
                     read_strand = sj_strands.pop()
 
-                    # Iterate over all splice junctions again to add them to sj2Count
+                    # Iterate over all splice junctions again to add them to sj2reads and sjEnd2reads
                     for sj in sjList:
                         # Make sure that the splice junction has been seen before
                         assert (chrom, sj[1], sj[2], read_strand) in splice_junctions
 
-                        # Add discovered splice junction to sj2Count
-                        sj2Count[hap][(chrom, sj[1], sj[2], read_strand)] += 1
+                        # Add discovered splice junction to sj2reads and sjEnd2reads
+                        sj2reads[hap][(chrom, sj[1], sj[2], read_strand)].add(read_id)
+                        sjEnd2reads[hap][(chrom, sj[1], read_strand)].add(read_id)
+                        sjEnd2reads[hap][(chrom, sj[2], read_strand)].add(read_id)
 
                     # Get exon coordinates of read alignments and populate read_intervals_df_dict with that information
                     mappedBlocks = extractExons(read.cigarstring, read.reference_start, chrom)
@@ -192,8 +197,9 @@ def quantify_splice_junctions(bam, fasta, MIN_MAPQ, splice_junctions, chrom_to_s
                                 if interval[0] <= intron_start and interval[1] >= intron_end:
                                     assert (chrom, intron_start, intron_end, read_strand) in splice_junctions
 
-                                    # Update sjRetainedCount
-                                    sjRetainedCount[hap][(chrom, intron_start, intron_end, read_strand)] += 1
+                                    # Update sjRetained2reads
+                                    sjRetained2reads[hap][(chrom, intron_start, intron_end, read_strand)].add(read_id)
+        read_id += 1
 
 
 # Function that, given a bam file (from hap1 or hap2) and a minimim MAPQ value, adds all splice junctions discovered in reads with
@@ -289,7 +295,7 @@ def main():
     # Stores ends of splice junctions per chrom and strand
     chrom_to_strand_to_splice_junction_ends = collections.defaultdict(lambda : collections.defaultdict(list))
 
-    # Make set of chroms that are valid (IE autosomal chromosomes)
+    # Make set of chroms that are valid (IE autosomes)
     accepted_chroms = set([f"chr{i}" for i in range(1, 23)])
 
     # Iterate over all splice junctions discovered
@@ -323,31 +329,20 @@ def main():
             # Make the NCLS lookup table for a chrom and strand
             chrom_to_strand_to_splice_junction_lookup[chrom][strand] = NCLS(starts, ends, ids)
 
-    # Initialize sj2Count and sjRetainedCount, which will store counts, per haplotype, of splice junction usage
-    # counts and intron retention counts, respectively
-    sj2Count = collections.defaultdict(lambda : collections.defaultdict(int))
-    sjRetainedCount = collections.defaultdict(lambda : collections.defaultdict(int))
+    # Initialize sj2reads, sjEnd2reads, and sjRetained2reads, which will store reads, per haplotype, that use a splice junction 
+    # , use splice junction ends, and have intron retention of a splice junction, respectively
+    sj2reads = collections.defaultdict(lambda : collections.defaultdict(set))
+    sjEnd2reads = collections.defaultdict(lambda : collections.defaultdict(set))
+    sjRetained2reads = collections.defaultdict(lambda : collections.defaultdict(set))
 
     # Quantify splice junction usage counts for HAP1 and HAP2
     print("Quantifying splice junctions in HAP1 bam...")
-    quantify_splice_junctions(hap1_bam_file, fasta, MIN_MAPQ, splice_junctions, chrom_to_strand_to_splice_junction_lookup, sj2Count, sjRetainedCount, 'HAP1')
+    quantify_splice_junctions(hap1_bam_file, fasta, MIN_MAPQ, splice_junctions, chrom_to_strand_to_splice_junction_lookup, sj2reads, sjEnd2reads, sjRetained2reads, 'HAP1')
 
     print("Quantifying splice junctions in HAP2 bam...")
-    quantify_splice_junctions(hap2_bam_file, fasta, MIN_MAPQ, splice_junctions, chrom_to_strand_to_splice_junction_lookup, sj2Count, sjRetainedCount, 'HAP2')
+    quantify_splice_junctions(hap2_bam_file, fasta, MIN_MAPQ, splice_junctions, chrom_to_strand_to_splice_junction_lookup, sj2reads, sjEnd2reads, sjRetained2reads, 'HAP2')
 
     print("Calculating final splice junction usage counts...")
-    # Counts up all reads that use each splice site that was discovered per haplotype
-    splice_site_to_usage_counts = collections.defaultdict(lambda : collections.defaultdict(int))
-    for haplotype in sj2Count:
-        for splice_junction in sj2Count[haplotype]:
-            chrom = splice_junction[0]
-            start = splice_junction[1]
-            end = splice_junction[2]
-            strand = splice_junction[3]
-
-            splice_site_to_usage_counts[haplotype][(chrom, start, strand)] += sj2Count[haplotype][splice_junction]
-            splice_site_to_usage_counts[haplotype][(chrom, end, strand)] += sj2Count[haplotype][splice_junction]
-
     # Construct final output df by filling the dictionary df_dict with data that will be converted to the final output df
     df_dict = collections.defaultdict(dict)
     for splice_junction in tqdm(splice_junctions):
@@ -357,14 +352,12 @@ def main():
         strand = splice_junction[3]
 
         # HAP1 statistics
-        hap1_counts = sj2Count['HAP1'][splice_junction]
-
-        # Subtracting counts because reads covering both splice sites of the current splice junction will be double counted
-        hap1_denominator = splice_site_to_usage_counts['HAP1'][(chrom, start, strand)] + splice_site_to_usage_counts['HAP1'][(chrom, end, strand)] - hap1_counts + sjRetainedCount['HAP1'][splice_junction]
+        hap1_counts = len(sj2reads['HAP1'][splice_junction])
+        hap1_denominator = len(sj2reads['HAP1'][splice_junction] | sjRetained2reads['HAP1'][splice_junction] | sjEnd2reads['HAP1'][(chrom, start, strand)] | sjEnd2reads['HAP1'][(chrom, end, strand)])
 
         # Same for HAP2
-        hap2_counts = sj2Count['HAP2'][splice_junction]
-        hap2_denominator = splice_site_to_usage_counts['HAP2'][(chrom, start, strand)] + splice_site_to_usage_counts['HAP2'][(chrom, end, strand)] - hap2_counts + sjRetainedCount['HAP2'][splice_junction]
+        hap2_counts = len(sj2reads['HAP2'][splice_junction])
+        hap2_denominator = len(sj2reads['HAP2'][splice_junction] | sjRetained2reads['HAP2'][splice_junction] | sjEnd2reads['HAP2'][(chrom, start, strand)] | sjEnd2reads['HAP2'][(chrom, end, strand)])
 
         # Only calculate splice junction usage of the denominator > 0 for both HAP1 and HAP2
         if hap1_denominator > 0 and hap2_denominator > 0:

@@ -36,4 +36,10 @@ Lastly, for each SAM file output by minimap2 in the previous step, run the follo
 
 ```samtools index ***BAM FILE***```
 
-After the end of this analysis, you should have one BAM file and one BAM index file for each sample in your cohort. These files will be used in downstream analysis.
+After the end of this analysis, you should have one BAM file and one BAM index file (a BAI file) for each sample in your cohort. These files will be used in downstream analysis.
+
+IMPORTANT NOTE: please have your bam/bai files named in the following way:
+
+```{sample}.bam``` and ```{sample}.bam.bai```
+
+where ```{sample}``` is a sample ID/name that consists of ONLY alphanumeric characters. This will prevent problems in the later pipelines.
