@@ -140,9 +140,10 @@ def main():
     # Processing all input files
     print(f"Processing input file {input_file}...")
 
-    # Initialize sj2reads, sjEnd2reads, and sjRetained2reads, which will store reads, per haplotype, that use a splice junction
-    # , use splice junction ends, and have intron retention of a splice junction, respectively
+    # Initialize sj2reads, sjStart2reads, sjEnd2reads, and sjRetained2reads, which will store reads that use a splice junction
+    # , use splice junction starts, use splice junction ends, and have intron retention of a splice junction, respectively
     sj2reads = collections.defaultdict(set)
+    sjStart2reads = collections.defaultdict(set)
     sjEnd2reads = collections.defaultdict(set)
     sjRetained2reads = collections.defaultdict(set)
 
@@ -166,7 +167,7 @@ def main():
 
                 if sj_or_ri == 'Contains Junction':
                     sj2reads[splice_junction].add(read_id)
-                    sjEnd2reads[(chrom, start, strand)].add(read_id)
+                    sjStart2reads[(chrom, start, strand)].add(read_id)
                     sjEnd2reads[(chrom, end, strand)].add(read_id)
                 elif sj_or_ri == 'Retained Intron':
                     sjRetained2reads[splice_junction].add(read_id)
@@ -183,7 +184,7 @@ def main():
 
         # Get numerator and denominator
         usage_counts = len(sj2reads[splice_junction])
-        total_counts = len(sjRetained2reads[splice_junction] | sjEnd2reads[(chrom, start, strand)] | sjEnd2reads[(chrom, end, strand)] | sj2reads[splice_junction])
+        total_counts = len(sjRetained2reads[splice_junction] | sjStart2reads[(chrom, start, strand)] | sjEnd2reads[(chrom, end, strand)] | sj2reads[splice_junction])
 
         # Only calculate splice junction usage when total_counts > 0
         if total_counts > 0:

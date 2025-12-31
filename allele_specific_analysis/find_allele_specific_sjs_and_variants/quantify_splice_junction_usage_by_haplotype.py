@@ -129,7 +129,7 @@ def merge(intervals):
 # Function that, given a bam file (from hap1 or hap2, given by the hap argument), a minimim MAPQ value, a NCLS dictionary, and a set of splice
 # junctions, quantifies the usage counts of those splice junctions in reads with MAPQ >= the minimum MAPQ in the bam and stores the splice
 # junction usage counts in sj2Count and retained intron counts in sjRetainedCount
-def quantify_splice_junctions(bam, fasta, MIN_MAPQ, splice_junctions, chrom_to_strand_to_splice_junction_lookup, sj2reads, sjEnd2reads, sjRetained2reads, hap):
+def quantify_splice_junctions(bam, fasta, MIN_MAPQ, splice_junctions, chrom_to_strand_to_splice_junction_lookup, sj2reads, sjStart2reads, sjEnd2reads, sjRetained2reads, hap):
     # Open bam file for reading
     samfile = pysam.AlignmentFile(bam, 'rb')
 
@@ -167,14 +167,14 @@ def quantify_splice_junctions(bam, fasta, MIN_MAPQ, splice_junctions, chrom_to_s
                     # Get the strand of the read
                     read_strand = sj_strands.pop()
 
-                    # Iterate over all splice junctions again to add them to sj2reads and sjEnd2reads
+                    # Iterate over all splice junctions again to add them to sj2reads
                     for sj in sjList:
                         # Make sure that the splice junction has been seen before
                         assert (chrom, sj[1], sj[2], read_strand) in splice_junctions
 
-                        # Add discovered splice junction to sj2reads and sjEnd2reads
+                        # Add discovered splice junction to sj2reads sjStart2reads, and sjEnd2reads
                         sj2reads[hap][(chrom, sj[1], sj[2], read_strand)].add(read_id)
-                        sjEnd2reads[hap][(chrom, sj[1], read_strand)].add(read_id)
+                        sjStart2reads[hap][(chrom, sj[1], read_strand)].add(read_id)
                         sjEnd2reads[hap][(chrom, sj[2], read_strand)].add(read_id)
 
                     # Get exon coordinates of read alignments and populate read_intervals_df_dict with that information
@@ -200,6 +200,7 @@ def quantify_splice_junctions(bam, fasta, MIN_MAPQ, splice_junctions, chrom_to_s
                                     # Update sjRetained2reads
                                     sjRetained2reads[hap][(chrom, intron_start, intron_end, read_strand)].add(read_id)
         read_id += 1
+
 
 
 # Function that, given a bam file (from hap1 or hap2) and a minimim MAPQ value, adds all splice junctions discovered in reads with
@@ -329,18 +330,19 @@ def main():
             # Make the NCLS lookup table for a chrom and strand
             chrom_to_strand_to_splice_junction_lookup[chrom][strand] = NCLS(starts, ends, ids)
 
-    # Initialize sj2reads, sjEnd2reads, and sjRetained2reads, which will store reads, per haplotype, that use a splice junction 
-    # , use splice junction ends, and have intron retention of a splice junction, respectively
+    # Initialize sj2reads, sjStart2reads, sjEnd2reads, and sjRetained2reads, which will store reads, per haplotype, that use a splice junction
+    # , use splice junction starts, use splice junction ends, and have intron retention of a splice junction, respectively
     sj2reads = collections.defaultdict(lambda : collections.defaultdict(set))
+    sjStart2reads = collections.defaultdict(lambda : collections.defaultdict(set))
     sjEnd2reads = collections.defaultdict(lambda : collections.defaultdict(set))
     sjRetained2reads = collections.defaultdict(lambda : collections.defaultdict(set))
 
     # Quantify splice junction usage counts for HAP1 and HAP2
     print("Quantifying splice junctions in HAP1 bam...")
-    quantify_splice_junctions(hap1_bam_file, fasta, MIN_MAPQ, splice_junctions, chrom_to_strand_to_splice_junction_lookup, sj2reads, sjEnd2reads, sjRetained2reads, 'HAP1')
+    quantify_splice_junctions(hap1_bam_file, fasta, MIN_MAPQ, splice_junctions, chrom_to_strand_to_splice_junction_lookup, sj2reads, sjStart2reads, sjEnd2reads, sjRetained2reads, 'HAP1')
 
     print("Quantifying splice junctions in HAP2 bam...")
-    quantify_splice_junctions(hap2_bam_file, fasta, MIN_MAPQ, splice_junctions, chrom_to_strand_to_splice_junction_lookup, sj2reads, sjEnd2reads, sjRetained2reads, 'HAP2')
+    quantify_splice_junctions(hap2_bam_file, fasta, MIN_MAPQ, splice_junctions, chrom_to_strand_to_splice_junction_lookup, sj2reads, sjStart2reads, sjEnd2reads, sjRetained2reads, 'HAP2')
 
     print("Calculating final splice junction usage counts...")
     # Construct final output df by filling the dictionary df_dict with data that will be converted to the final output df
@@ -353,11 +355,11 @@ def main():
 
         # HAP1 statistics
         hap1_counts = len(sj2reads['HAP1'][splice_junction])
-        hap1_denominator = len(sj2reads['HAP1'][splice_junction] | sjRetained2reads['HAP1'][splice_junction] | sjEnd2reads['HAP1'][(chrom, start, strand)] | sjEnd2reads['HAP1'][(chrom, end, strand)])
+        hap1_denominator = len(sj2reads['HAP1'][splice_junction] | sjRetained2reads['HAP1'][splice_junction] | sjStart2reads['HAP1'][(chrom, start, strand)] | sjEnd2reads['HAP1'][(chrom, end, strand)])
 
         # Same for HAP2
         hap2_counts = len(sj2reads['HAP2'][splice_junction])
-        hap2_denominator = len(sj2reads['HAP2'][splice_junction] | sjRetained2reads['HAP2'][splice_junction] | sjEnd2reads['HAP2'][(chrom, start, strand)] | sjEnd2reads['HAP2'][(chrom, end, strand)])
+        hap2_denominator = len(sj2reads['HAP2'][splice_junction] | sjRetained2reads['HAP2'][splice_junction] | sjStart2reads['HAP2'][(chrom, start, strand)] | sjEnd2reads['HAP2'][(chrom, end, strand)])
 
         # Only calculate splice junction usage of the denominator > 0 for both HAP1 and HAP2
         if hap1_denominator > 0 and hap2_denominator > 0:
