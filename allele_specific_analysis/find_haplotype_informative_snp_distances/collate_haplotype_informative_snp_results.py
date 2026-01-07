@@ -36,7 +36,8 @@ def main():
                 sj = tokens[1]
                 snp = tokens[3]
                 distance = int(tokens[4])
-                sample_to_sj_to_variant_to_distances[sample][sj][snp].append(distance)
+                if snp != '-1':
+                    sample_to_sj_to_variant_to_distances[sample][sj][snp].append(distance)
 
     df_dict = collections.defaultdict(list)
     for sample in tqdm(sample_to_sj_to_variant_to_distances):
