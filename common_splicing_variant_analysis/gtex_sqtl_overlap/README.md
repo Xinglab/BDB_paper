@@ -18,7 +18,7 @@ This analysis compares sjQTLs discovered from lrRNA-seq data to GTEx sQTLs.
 
 ## Scripts (included in this folder)
 
-* [get_all_tested_intron_gtex_per_tissue.py](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/gtex_sqtl_overlap/get_all_tested_intron_gtex_per_tissue.py)
+* [get_all_tested_introns_gtex_per_tissue.py](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/gtex_sqtl_overlap/get_all_tested_introns_gtex_per_tissue.py)
 * [get_gtex_sQTL_overlap.py](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/gtex_sqtl_overlap/get_gtex_sQTL_overlap.py)
 
 ## Databases
@@ -34,12 +34,12 @@ This analysis compares sjQTLs discovered from lrRNA-seq data to GTEx sQTLs.
 
 **1. Get all tested GTEx introns per tissue and overall**
 
-First, we must get all GTEx introns (same as splice junctions in our sjQTL analysis) tested for their potential to be sQTLs. After downloading all tested GTEx sQTLs, you will see that there is one parquet file per tissue containing all tested sQTLs for that tissue. On each of these files, run the script ```get_all_tested_intron_gtex_per_tissue.py``` to extract a list of all introns tested for their potential to be an sQTL in that tissue. Make sure that the output file (specified by the ```-o``` option) you specify has a ```.txt``` suffix.
+First, we must get all GTEx introns (same as splice junctions in our sjQTL analysis) tested for their potential to be sQTLs. After downloading all tested GTEx sQTLs, you will see that there is one parquet file per tissue containing all tested sQTLs for that tissue. On each of these files, run the script ```get_all_tested_introns_gtex_per_tissue.py``` to extract a list of all introns tested for their potential to be an sQTL in that tissue. Make sure that the output file (specified by the ```-o``` option) you specify has a ```.txt``` suffix.
 
 Here is the usage of this python script:
 
 ```
-usage: get_all_tested_intron_gtex_per_tissue.py [-h]
+usage: get_all_tested_introns_gtex_per_tissue.py [-h]
                                                 -i /path/to/GTEx/parquet/file
                                                 -o /path/to/output/file
 
@@ -58,7 +58,7 @@ After running this on all tissues, collect the resulting files into one director
 
 **2. Perform GTEx sQTL overlap analysis**
 
-With the output of the previous step and all signficiant GTEx sQTLs, run the script ```get_gtex_sQTL_overlap.py``` to see the overlap between splice junctions discovered in the sjQTL analysis using lrRNA-seq data and GTEx sQTLs. Please use the directory containing the outputs from the last step and all the GTEx significant sQTLs as the argument to the ```-gtex_data_dir``` option. Results from the ```collate_QTL_results.py``` and ```get_independent_signals.py``` scripts of the [sjQTL event classification](https://github.com/Xinglab/BDB_paper/tree/main/common_splicing_variant_analysis/sjqtl_event_classification) analysis should be used as input to the ```-all_sjQTLs``` and ```-sig_sjQTLs``` options of ```get_gtex_sQTL_overlap.py```, respectively.
+With the output of the previous step and all signficiant GTEx sQTLs, run the script ```get_gtex_sQTL_overlap.py``` to see the overlap between splice junctions discovered in the sjQTL analysis using lrRNA-seq data and GTEx sQTLs. Please use the directory containing the outputs from the last step and all the GTEx significant sQTLs as the argument to the ```-gtex_data_dir``` option. Results from the ```collate_QTL_results.py``` of the [sjQTL mapping](https://github.com/Xinglab/BDB_paper/tree/main/common_splicing_variant_analysis/sjqtl_mapping) and ```get_independent_signals.py``` scripts of the [sjQTL event classification](https://github.com/Xinglab/BDB_paper/tree/main/common_splicing_variant_analysis/sjqtl_event_classification) analysis should be used as input to the ```-all_sjQTLs``` and ```-sig_sjQTLs``` options of ```get_gtex_sQTL_overlap.py```, respectively.
 
 Here is the usage of this python script:
 
@@ -81,7 +81,7 @@ options:
   -gtex_data_dir /path/to/GTEx/dir
                         Path to directory containing significant GTEx sQTLs
                         parquet files and files generated from
-                        get_all_tested_sqtls_gtex_per_tissue.py
+                        get_all_tested_introns_gtex_per_tissue.py
   -o /path/to/output/file
                         Output TSV file to write results to
 ```
