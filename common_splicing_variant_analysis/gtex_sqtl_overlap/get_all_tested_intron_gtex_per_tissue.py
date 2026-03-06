@@ -2,11 +2,11 @@
 Author: David Wu (Xing Lab)
 Date: 2025.07.15
 
-Given the a parquet file containing all sQTL associations for a particular tissue, make a txt file containing that information
+Given the a parquet file containing all sQTL associations for a particular tissue, make a txt file containing all tested introns
 
 Output files:
 
-1. A txt file with two columns, the first is the gene and the second is the variant tested
+1. A txt file where each line is a tested intron
 '''
 
 import argparse
@@ -18,7 +18,7 @@ from tqdm import *
 
 
 def main():
-    message = """Extract all (gene, variant) pairs tested for a given GTEx parquet file"""
+    message = """Extract all introns tested for a given GTEx sQTL parquet file"""
     parser = argparse.ArgumentParser(description=message)
 
     parser.add_argument('-i', metavar='/path/to/GTEx/parquet/file', required=True,
@@ -35,21 +35,26 @@ def main():
     # Read in file
     print("Processing input file...")
     gene_to_variants = collections.defaultdict(set)
-    df = pd.read_parquet(infile, columns=['variant_id', 'phenotype_id'], engine='pyarrow')
-    for phenotype, variant in tqdm(zip(df['phenotype_id'], df['variant_id']), total=df.shape[0]):
-        gene = phenotype.split(':')[-1].split('.')[0]
-        variant_final = ':'.join(variant.split('_')[:-1])
-        gene_to_variants[gene].add(variant_final)
+    df = pd.read_parquet(infile, columns=['phenotype_id'], engine='pyarrow')
+    phenotypes = set(df['phenotype_id'])
+    introns = list()
+    for phenotype in tqdm(phenotypes):
+        tokens = phenotype.split(':')
+        chrom = tokens[0]
+        start = int(tokens[1]) + 1
+        end = int(tokens[2]) - 1
+        cluster_id = tokens[3]
+        strand = cluster_id[-1]
+        introns.append(f"{chrom}_{start}_{end}_{strand}")
 
     # Write to output file
     print("Writing to output file...")
     with open(outfile, 'w+') as f:
-        for gene in tqdm(gene_to_variants):
-            for variant in gene_to_variants[gene]:
-                f.write(f"{gene}\t{variant}\n")
+        for intron in introns:
+            f.write(f"{intron}\n")
     print("Done")
 
 
 if __name__ == '__main__':
     main()
-    
+
