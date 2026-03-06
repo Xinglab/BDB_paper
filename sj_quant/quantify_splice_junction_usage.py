@@ -55,26 +55,6 @@ accepted_chromosomes = set(
 )
 
 
-# Function to extract the metadata from the string representing the metadata from a single file,
-def get_metatadata(metadata_string):
-    # Dictionary to store metadata key to value mappings
-    metadata_dict = dict()
-
-    # Split the metadata strings into discrete key value pairs
-    metadata_entries = metadata_string.split(';')
-
-    # Iterate over all key value pairs and parse them and add them to metadata_dict
-    for metadata_entry in metadata_entries:
-        if metadata_entry != '':
-            metadata_entry = metadata_entry.lstrip()
-            key_value_pair = metadata_entry.split(' ')
-            key = key_value_pair[0]
-            value = key_value_pair[1].replace('"', '')
-            metadata_dict[key] = value
-
-    return metadata_dict
-
-
 # Make sure that the output file provided can be written to
 def check_output_file_validity(outfile):
     try:
