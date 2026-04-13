@@ -11,4 +11,5 @@ Because this section comprises many different analyses, each one will have its o
 ### 3. [*CD2AP*/*TLR1*/*CDK10* splicing event QTL analyses](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/CD2AP_TLR1_CDK10_splicing_event_qtl_analyses)
 ### 4. [sjQTL fine-mapping with SuSiE](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/fine_mapping)
 ### 5. [sjQTL event classification](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/sjqtl_event_classification)
-### 6. [GWAS colocalization](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/gwas_coloc)
+### 6. [Find novel variant-associated splice junctions](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/find_novel_splice_junctions)
+### 7. [GWAS colocalization](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/gwas_coloc)
