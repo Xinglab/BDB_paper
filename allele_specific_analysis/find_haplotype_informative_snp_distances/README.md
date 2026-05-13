@@ -20,7 +20,7 @@ This analysis calculates the distances between allele-specific junctions and the
 ## Scripts (included in this folder)
 
 * [get_haplotype_informative_snp_distances.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_haplotype_informative_snp_distances/get_haplotype_informative_snp_distances.py)
-* [collate_haplotype_informative_snp_distance_results.py]https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_haplotype_informative_snp_distances/collate_haplotype_informative_snp_distance_results.py)
+* [collate_haplotype_informative_snp_distance_results.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_haplotype_informative_snp_distances/collate_haplotype_informative_snp_distance_results.py)
 
 ## Steps:
 
