@@ -7,11 +7,11 @@ from tqdm import *
 
 
 def main():
-    message = """Collates the results of haplotype informative snps for allele specific splice junctions"""
+    message = """Collates the results of haplotype informative snp distances for allele specific splice junctions"""
     parser = argparse.ArgumentParser(description=message)
 
-    parser.add_argument('--results_dir', metavar='/path/to/haplotype/informative/snp/results/dir', required=True,
-        help='Path to the directory containing all haplotype informative snps for allele specific splice junctions')
+    parser.add_argument('--results_dir', metavar='/path/to/haplotype/informative/snp/distance/results/dir', required=True,
+        help='Path to the directory containing all haplotype informative snp distances for allele specific splice junctions')
     parser.add_argument('-o', metavar='/path/to/output/file', required=True,
         help='File to write final results to')
 

@@ -20,7 +20,7 @@ This analysis calculates the distances between allele-specific junctions and the
 ## Scripts (included in this folder)
 
 * [get_haplotype_informative_snp_distances.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_haplotype_informative_snp_distances/get_haplotype_informative_snp_distances.py)
-* [collate_haplotype_informative_snp_results.py]https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_haplotype_informative_snp_distances/collate_haplotype_informative_snp_results.py)
+* [collate_haplotype_informative_snp_distance_results.py]https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_haplotype_informative_snp_distances/collate_haplotype_informative_snp_distance_results.py)
 
 ## Steps:
 
@@ -65,12 +65,12 @@ Make sure to run this script once for each haplotype of each sample in your coho
 
 **2. Collate results from first step**
 
-Run the ```collate_haplotype_informative_snp_results.py``` on the directory of results from the first step.
+Run the ```collate_haplotype_informative_snp_distance_results.py``` on the directory of results from the first step.
 
 Here is the usage of this Python script:
 
 ```
-usage: collate_haplotype_informative_snp_results.py [-h] --results_dir /path/to/haplotype/informative/snp/results/dir
+usage: collate_haplotype_informative_snp_distance_results.py [-h] --results_dir /path/to/haplotype/informative/snp/results/dir
                                                     -o /path/to/output/file
 
 Collates the results of haplotype informative snps for allele specific splice junctions
