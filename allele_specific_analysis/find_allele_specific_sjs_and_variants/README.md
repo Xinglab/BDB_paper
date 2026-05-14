@@ -29,10 +29,12 @@ This analysis discovers, for each sample in the cohort, splice junctions that ar
 
 ## Scripts (included in this folder)
 
+* [collate_haplotype_informative_snp_results.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/collate_haplotype_informative_snp_results.py)
 * [phase_reads.sh](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/phase_reads.sh)
 * [quantify_splice_junction_usage_by_haplotype.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/quantify_splice_junction_usage_by_haplotype.py)
 * [find_allele_specific_splice_junction_usages.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/find_allele_specific_splice_junction_usages.py)
 * [phase_variants.sh](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/phase_variants.sh)
+* [get_haplotype_informative_snps.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/get_haplotype_informative_snps.py)
 * [get_variants_for_AS_analysis.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/get_variants_for_AS_analysis.py)
 * [postprocess_as_sj_usage_results.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/postprocess_as_sj_usage_results.py)
 
@@ -218,9 +220,9 @@ options:
 
 This script will create a file containing the phase of all heterozygous variants in the sample. After running this script on data from all individuals in the cohort, aggregate all the output files into one directory. Make sure that the directory does not contain any other files. This directory will be used by step 7 to generate final results.
 
-**7. Postprocess allele-specific analysis results and perform splice junction to variant association**
+**7. Postprocess allele-specific analysis results and perform splice junction to variant association using proximal haplotype-informative variants**
 
-To generate final allele specific splice junction results, run ```postprocess_as_sj_usage_results.py``` using the results from steps 4 and 6. You will also need the splice junction count quantifications and splice junction to gene mapping produced by ```make_splice_junction_usage_matrix.counts.py``` from the [Quantification of splice junction usage](https://github.com/Xinglab/BDB_paper/tree/main/sj_quant) analysis.
+To generate final allele-specific splice junction results, run ```postprocess_as_sj_usage_results.py``` using the results from steps 4 and 6. You will also need the splice junction count quantifications and splice junction to gene mappings produced by ```make_splice_junction_usage_matrix.counts.py``` from the [Quantification of splice junction usage](https://github.com/Xinglab/BDB_paper/tree/main/sj_quant) analysis. Lastly, this script will find heterozygous haplotype-informative variants, which we define as heterozygous variants that are found within RNA-seq reads and can be used to phase the RNA-seq reads, that are within a certain distance from the allele-specific splice junctions and report those variants one per row. Therefore, an allele-specific junction in a particular sample may appear in multiple rows of the output file if there are multiple associated variants in that sample. These variants can be considered "potentially causal" for the allele-specific usage of that splice junction in that sample.
 
 The output of this file contains statistics for all splice junctions tested across cohort samples, along with other information about the splice junction in each sample tested. 
 
@@ -271,3 +273,104 @@ options:
                         look for causative splice distrupting variants
                         (default: 300)
 ```
+
+**8. Get all haplotype-informative variants for significant allele-specific splice junctions**
+
+Another way to associate allele-specific splice junctions with haplotype-informative variants is to associate an allele-specific splice junction in a sample with all haplotype-informative variants found in reads used to call that allele-specific splice junction in that sample without considering how proximal the variant is to the allele-specific splice junction. To do this, we need to first find all haplotype-informative variants for all signficient allele-specific splice junctions.
+
+To do so, run the ```get_haplotype_informative_snps.py``` script to get haplotype SNPs for each allele-specific splice junction. This script runs one haplotype and one sample at a time. You will need phased lrRNA-seq bams created by step 2 of this workflow (specifically, you need the output of ```phase_reads.sh```). You will also need the list of heterogyzous variants from step 6 of this workflow (specifically, you need the output of ```get_variants_for_AS_analysis.py```). Lastly, you will need ASAS results generated by step 7 of this workflow (specifically, you need the output of ```postprocess_as_sj_usage_results.py```). 
+
+You will also need the human genome reference fasta file.
+
+This script will create a tsv output file. Each row represents a sample, an allele-specific splice junction in that row's sample, and a haplotype informative variant for that splice junction.
+
+Here is the usage of this Python script:
+
+```
+usage: get_haplotype_informative_snps.py [-h] -s Sample name
+                                         -b /path/to/lrRNA/bam/file
+                                         -haplotype Haplotype BAM file is for
+                                         -as_sj_results /path/to/allele/specific/splicing/analysis/file
+                                         -het_variants /path/to/sample/het/variants/file
+                                         -f /path/to/human/genome/reference/FASTA
+                                         -m M -o /path/to/output/file
+
+Gets haplotype-informative SNPs used to call allele-specific splice junctions
+
+options:
+  -h, --help            show this help message and exit
+  -s Sample name        Sample to process (must be same as the sample's name
+                        in the file provided to -as_sj_results)
+  -b /path/to/lrRNA/bam/file
+                        Phased BAM file containing all sample read alignments
+  -haplotype Haplotype BAM file is for
+                        The haplotype that the bam is for (either HAP1 or
+                        HAP2)
+  -as_sj_results /path/to/allele/specific/splicing/analysis/file
+                        Output file generated by
+                        postprocess_as_sj_usage_results.py
+  -het_variants /path/to/sample/het/variants/file
+                        List of all heterozygous variants for the sample,
+                        output by get_variants_for_AS_analysis.py
+  -f /path/to/human/genome/reference/FASTA
+                        Human genome reference FASTA file
+  -m M                  Minimum MAPQ score for read alignments
+  -o /path/to/output/file
+                        File to write results to
+```
+
+Make sure to run this script once for each haplotype of each sample in your cohort. Aggregate all output files into one directory and make sure it contains nothing else. This directory will be used in the next step.
+
+**9. Collate all haplotype-informative variants**
+
+Run the ```collate_haplotype_informative_snp_results.py``` on the directory of results from the previous step.
+
+Here is the usage of this Python script:
+
+```
+usage: collate_haplotype_informative_snp_results.py [-h]
+                                                    --results_dir /path/to/haplotype/informative/snp/results/dir
+                                                    -o /path/to/output/file
+
+Collates the results of haplotype informative snps for allele specific splice
+junctions
+
+options:
+  -h, --help            show this help message and exit
+  --results_dir /path/to/haplotype/informative/snp/results/dir
+                        Path to the directory containing all haplotype
+                        informative snps for allele specific splice junctions
+                        generated by get_haplotype_informative_snps.py
+  -o /path/to/output/file
+                        File to write final results to
+```
+
+The output file contains (sample, splice junction, haplotype informative SNP) tuples across all of your cohort samples.
+
+**10. Associate allele-specific splice junctions to haplotype-informative variants**
+
+Run ```associate_as_sjs_to_haplotype_informative_variants.py``` to associate haplotype-informative variants to the allele-specific splice junctions output file output by step 7 of this workflow (specifically, by ```postprocess_as_sj_usage_results.py```). Importantly, this script associates an allele-specific splice junction to all haplotype-informative variants, regardless of how far they are from the splice junction. To run this, you will need to output of ```postprocess_as_sj_usage_results.py``` and the output file generated by the previous step.
+
+Here is the usage of this Python script:
+
+```
+usage: associate_as_sjs_to_haplotype_informative_variants.py
+       [-h] -as_sj_results /path/to/allele/specific/splicing/analysis/file
+       -snps /path/to/sample/het/variants/file -o /path/to/output/file
+
+Links allele-specific splice junctions with haplotype-informative SNPs
+
+options:
+  -h, --help            show this help message and exit
+  -as_sj_results /path/to/allele/specific/splicing/analysis/file
+                        Output file generated by
+                        postprocess_as_sj_usage_results.py
+  -snps /path/to/sample/het/variants/file
+                        List of all haplotype-informative heterozygous
+                        variants, output by
+                        collate_haplotype_informative_snp_results.py
+  -o /path/to/output/file
+                        File to write results to
+```
+
+The output file is similiar to that of ```postprocess_as_sj_usage_results.py```, but with all haplotype-informative variants associated, one per row.
