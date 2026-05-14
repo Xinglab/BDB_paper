@@ -5,6 +5,7 @@ This analysis determines the number of splice junctions that have a significant 
 ## Prerequisites
 
 * You should have run step 1 of the [sjQTL event classification](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/sjqtl_event_classification) analysis and have a list of independent sjQTL signals from the sjQTL analysis
+* You should have the GENCODE transcript annotations GTF file ready.
 
 ## Dependencies
 
@@ -22,7 +23,7 @@ This analysis determines the number of splice junctions that have a significant 
 
 **1. Find number of novel splice junctions in the independent sjQTL signals file**
 
-We will find the number of splice junctions with a SuSiE independent sjQTL signal. We do this by comparing these splice junctions to those inside GENCODE. This is accomplished by running ```get_novel_sjQTL_sjs.py```. The input to this script is the file produced by step 1 of the [sjQTL event classification](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/sjqtl_event_classification) analysis. For the GTF file argument, please download the GENCODE GTF from the GENCODE version of interest [here](https://www.gencodegenes.org/human/).
+We will find the number of novel splice junctions with a SuSiE independent sjQTL signal. We do this by comparing these splice junctions to those inside GENCODE. This is accomplished by running ```get_novel_sjQTL_sjs.py```. The input to this script is the file produced by step 1 of the [sjQTL event classification](https://github.com/Xinglab/BDB_paper/blob/main/common_splicing_variant_analysis/sjqtl_event_classification) analysis. For the GTF file argument, please download the GENCODE GTF from the GENCODE version of interest [here](https://www.gencodegenes.org/human/).
 
 Here is the usage of this python script:
 ```
