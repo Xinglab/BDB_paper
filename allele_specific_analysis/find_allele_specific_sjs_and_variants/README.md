@@ -1,6 +1,6 @@
 # Finding allele-specific splice junctions and their associated variants
 
-This analysis discovers, for each sample in the cohort, splice junctions that are differentially used between the two haplotypes of that sample. It also finds all proximal heterozygous variants near a differentially used splice junction that could explain the observed allele-specific usage of the splice junction.
+This analysis discovers, for each sample in the cohort, splice junctions that are differentially used between the two haplotypes of that sample. It also finds all proximal heterozygous variants near a differentially used splice junction that could explain the observed allele-specific usage of the splice junction. There is also an option to associate all heterozygous variants that are haplotype-informative to differentially used splice junctions.
 
 ## Prerequisites
 
