@@ -182,6 +182,9 @@ def main():
     # ID for variant for NCLS lookup table
     id_counter = 0
 
+    # Variant to phase dict
+    variant_to_phase = dict()
+
     # Open variants file
     with open(variants_file) as f:
         # Iterate over each line
@@ -192,6 +195,10 @@ def main():
             variant_tokens = variant.split(':')
             chrom = variant_tokens[0]
             pos = int(variant_tokens[1])
+            phase = tokens[1]
+
+            assert variant not in variant_to_phase
+            variant_to_phase[variant] = phase
 
             # Add variant info to dictionaries that will be used to make the NCLS lookup table
             chrom_to_variant_starts[chrom].append(pos - 1)
@@ -376,6 +383,7 @@ def main():
             df_dict['Sample'].append(sample)
             df_dict['Splice Junction'].append(sj)
             df_dict['Variant'].append(snp_name)
+            df_dict['Variant Phase'].append(variant_to_phase[snp_name])
 
     # Convert dict to dataframe
     df = pd.DataFrame.from_dict(df_dict)

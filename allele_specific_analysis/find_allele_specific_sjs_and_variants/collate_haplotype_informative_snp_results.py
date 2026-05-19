@@ -35,15 +35,17 @@ def main():
                 sample = tokens[0]
                 sj = tokens[1]
                 snp = tokens[2]
-                sample_to_sj_to_variants[sample][sj].add(snp)
+                phase = tokens[3]
+                sample_to_sj_to_variants[sample][sj].add((snp, phase))
 
     df_dict = collections.defaultdict(list)
     for sample in tqdm(sample_to_sj_to_variants):
         for sj in sample_to_sj_to_variants[sample]:
-            for snp in sample_to_sj_to_variants[sample][sj]:
+            for snp, phase in sample_to_sj_to_variants[sample][sj]:
                 df_dict['Sample'].append(sample)
                 df_dict['Splice Junction'].append(sj)
                 df_dict['Haplotype Informative SNP'].append(snp)
+                df_dict['Phase'].append(phase)
 
     df = pd.DataFrame.from_dict(df_dict)
     df.to_csv(outfile, sep='\t', index=False)

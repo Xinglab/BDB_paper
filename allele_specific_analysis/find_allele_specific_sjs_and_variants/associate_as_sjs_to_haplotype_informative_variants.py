@@ -41,7 +41,8 @@ def main():
             sample = tokens[0]
             sj = tokens[1]
             snp = tokens[2]
-            sample_to_sj_to_snps[sample][sj].add(snp)
+            phase = tokens[3]
+            sample_to_sj_to_snps[sample][sj].add((snp, phase))
 
     # List containing all rows of the output dataframe
     series_list = list()
@@ -52,12 +53,10 @@ def main():
         sample = str(row['Sample'])
         sj = row['Splice Junction']
 
-        # Make sure that there is at least one haplotype-informative SNP because otherwise the junction could not have been called as allele-specific
-        assert len(sample_to_sj_to_snps[sample][sj]) > 0
-
-        for snp in sample_to_sj_to_snps[sample][sj]:
+        for snp, phase in sample_to_sj_to_snps[sample][sj]:
             output_series = row.copy(deep=True)
-            output_series['Haplotype-Informative SNP'] = snp
+            output_series['Haplotype-Informative Variant'] = snp
+            output_series['Variant Phase'] = phase
             series_list.append(output_series)
 
     # Convert dict to dataframe

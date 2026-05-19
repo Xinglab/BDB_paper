@@ -1,4 +1,4 @@
-# sjQTL comparison analysis
+# Haplotype informative SNP distance analysis
 
 This analysis calculates the distances between allele-specific junctions and the haplotype-informative SNPs that were used to phase reads to discover the allele-specific junctions.
 

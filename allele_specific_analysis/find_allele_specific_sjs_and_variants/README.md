@@ -29,14 +29,15 @@ This analysis discovers, for each sample in the cohort, splice junctions that ar
 
 ## Scripts (included in this folder)
 
+* [associate_as_sjs_to_haplotype_informative_variants.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/associate_as_sjs_to_haplotype_informative_variants.py)
 * [collate_haplotype_informative_snp_results.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/collate_haplotype_informative_snp_results.py)
-* [phase_reads.sh](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/phase_reads.sh)
-* [quantify_splice_junction_usage_by_haplotype.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/quantify_splice_junction_usage_by_haplotype.py)
 * [find_allele_specific_splice_junction_usages.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/find_allele_specific_splice_junction_usages.py)
-* [phase_variants.sh](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/phase_variants.sh)
 * [get_haplotype_informative_snps.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/get_haplotype_informative_snps.py)
 * [get_variants_for_AS_analysis.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/get_variants_for_AS_analysis.py)
+* [phase_reads.sh](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/phase_reads.sh)
+* [phase_variants.sh](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/phase_variants.sh)
 * [postprocess_as_sj_usage_results.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/postprocess_as_sj_usage_results.py)
+* [quantify_splice_junction_usage_by_haplotype.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/quantify_splice_junction_usage_by_haplotype.py)
 
 ## Steps:
 
