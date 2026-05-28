@@ -47,7 +47,7 @@ This analysis will produce sample to variant annotations that will be used by th
 
 **1. Generate family level VCF files**
 
-Run ```generate_family_vcfs.py``` to create one family VCF for each patient you are attempting to diagnose. A family VCF contains variant calls from the proband and their parents. Note that we do not require parental information, but it will improve diagnosis.
+Run ```generate_family_vcfs.py``` to create one family VCF for each patient you are attempting to diagnose. A family VCF contains variant calls from the proband and their parents. **Note that we do not require parental information, but it will improve diagnosis. If you do not have parental information, you can generate patient level VCF files and skip this step.**
 
 NOTE: the input VCF file to this script needs to contain variant information on BOTH probands and their parents, which is different from all other analyses. 
 
