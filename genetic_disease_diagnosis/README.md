@@ -47,7 +47,7 @@ This analysis will produce sample to variant annotations that will be used by th
 
 **1. Generate family level VCF files**
 
-Run ```generate_family_vcfs.py``` to create one family VCF for each patient you are attempting to diagnose. A family VCF contains variant calls from the proband and their parents. Note that we do not require parental information, but it will improve diagnosis.
+Run ```generate_family_vcfs.py``` to create one family VCF for each patient you are attempting to diagnose. A family VCF contains variant calls from the proband and their parents. **Note that we do not require parental information, but it will improve diagnosis. If you have information on one parent but not the other, you still need to run this script with the available family member's data. If you don't have information on either parent, you also still need to run this script. In either case, see below how to modify the required PED file to account for these cases.**
 
 NOTE: the input VCF file to this script needs to contain variant information on BOTH probands and their parents, which is different from all other analyses. 
 
@@ -62,6 +62,16 @@ BDB392  1017344 1040447 1017364 2 2
 BDB141  1017349 1017391 1017520 1 2
 ```
 The ```phenotype``` column is not used and can be filled with dummy values.
+
+**If you do not have certain parental information for patients in your cohort, your PED file entries will look like this:**
+
+```
+family_id individual_id paternal_id maternal_id sex phenotype
+BDB199  1017332 -9  -9  1 2
+BDB252  1017337 976892  -9  1 2
+```
+
+The thing that is different about these entries is that the values for the "paternal_id" and "maternal_id" columns are "-9" if the parental information is not available. So, for proband 1017332, we have no variant data for either parent, and for proband 1017337, we have variant data for the father but not the mother. Everything else is the same. 
 
 Here is the usage of this Python script:
 
