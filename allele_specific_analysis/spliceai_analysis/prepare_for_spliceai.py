@@ -64,7 +64,7 @@ def main():
 
     # Add arguments to parser
     parser.add_argument('-i', metavar='/path/to/input/file', required=True,
-        help='File output by postprocess_as_sj_usage_results.py')
+        help='File output by postprocess_as_sj_usage_results.unphased.py')
     parser.add_argument('-hf', metavar='/path/to/vcf/header/file', required=True,
         help='File containing VCF header to use for output VCFs')
     parser.add_argument('-o', metavar='/path/to/output/vcf/directory', required=True,
