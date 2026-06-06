@@ -33,10 +33,12 @@ This analysis discovers, for each sample in the cohort, splice junctions that ar
 * [collate_haplotype_informative_snp_results.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/collate_haplotype_informative_snp_results.py)
 * [find_allele_specific_splice_junction_usages.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/find_allele_specific_splice_junction_usages.py)
 * [get_haplotype_informative_snps.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/get_haplotype_informative_snps.py)
-* [get_variants_for_AS_analysis.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/get_variants_for_AS_analysis.py)
+* [get_variants_for_AS_analysis.phased.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/get_variants_for_AS_analysis.phased.py)
+* [get_variants_for_AS_analysis.unphased.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/get_variants_for_AS_analysis.unphased.py)
 * [phase_reads.sh](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/phase_reads.sh)
 * [phase_variants.sh](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/phase_variants.sh)
-* [postprocess_as_sj_usage_results.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/postprocess_as_sj_usage_results.py)
+* [postprocess_as_sj_usage_results.phased.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/postprocess_as_sj_usage_results.phased.py)
+* [postprocess_as_sj_usage_results.unphased.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/postprocess_as_sj_usage_results.unphased.py)
 * [quantify_splice_junction_usage_by_haplotype.py](https://github.com/Xinglab/BDB_paper/blob/main/allele_specific_analysis/find_allele_specific_sjs_and_variants/quantify_splice_junction_usage_by_haplotype.py)
 
 ## Steps:
@@ -195,18 +197,44 @@ Optional Arguments:
     -t,  --threads           : Number of threads to use (default: 4)
 ```
 
-**6. Process phased variant VCF files**
+**6. Process unphased/phased heterozygous variant VCF files**
 
-Next, get all heterozygous phased variants to use for variant association by running ```get_variants_for_AS_analysis.py``` on the VCF created by the previous step for all individuals of the cohort. Make sure that the output file name (specified by the ```-o``` option) has a prefix ```***SAMPLE NAME***.```. The postprocessing scripts later on will use this prefix to determine which sample the data in the file is from. 
+Next, we will get heterozygous variants to associate to allele-specific splice junctions. You have two choices in this. You can first use all heterozygous variants, even those that are not phased. Or you can use only heterozygous variants that are phased using lrRNA-seq reads from the previous step. 
+
+To get all heterozygous variants regardless of whether they are phased or not to use for variant association, run ```get_variants_for_AS_analysis.unphased.py``` on the VCFs containing heterozygous variants for all individuals of the cohort. You can make this VCF file from a full VCF file using ```bcftools view -m2 -M2 -g het``` Make sure that the output file name (specified by the ```-o``` option) has a prefix ```***SAMPLE NAME***.```. The postprocessing scripts later on will use this prefix to determine which sample the data in the file is from. 
 
 Here is the usage of this Python script:
 
 ```
-usage: get_variants_for_AS_analysis.py [-h] -v /path/to/input/het/vcf -s
-                                       SAMPLE_ID -o /path/to/output/file
+usage: get_variants_for_AS_analysis.unphased.py [-h] -v /path/to/input/het/vcf
+                                                -s SAMPLE_ID
+                                                -o /path/to/output/file
 
-Generates list of phased heterogyzous variants present in a sample's vcf
-file
+Generates list of heterogyzous variants present in a sample's vcf file
+
+options:
+  -h, --help            show this help message and exit
+  -v /path/to/input/het/vcf
+                        Path to sample vcf. This file MUST contain only
+                        heterozygous variant calls. This file must have the
+                        prefix "{SAMPLE_NAME}." in it, where {SAMPLE_NAME} is
+                        the ID of the sample the vcf is from, with no "."
+                        characters in it
+  -s SAMPLE_ID          Name of the sample that the VCF file belongs to
+  -o /path/to/output/file
+                        Path to the output file
+```
+
+To get all heterozygous phased variants to use for variant association, run ```get_variants_for_AS_analysis.py``` on the VCF created by the previous step for all individuals of the cohort. Make sure that the output file name (specified by the ```-o``` option) has a prefix ```***SAMPLE NAME***.```. The postprocessing scripts later on will use this prefix to determine which sample the data in the file is from. 
+
+Here is the usage of this Python script:
+
+```
+usage: get_variants_for_AS_analysis.phased.py [-h] -v /path/to/input/het/vcf
+                                              -s SAMPLE_ID
+                                              -o /path/to/output/file
+
+Generates list of phased heterogyzous variants present in a sample's vcf file
 
 options:
   -h, --help            show this help message and exit
@@ -219,32 +247,74 @@ options:
                         Path to the output file
 ```
 
-This script will create a file containing the phase of all heterozygous variants in the sample. After running this script on data from all individuals in the cohort, aggregate all the output files into one directory. Make sure that the directory does not contain any other files. This directory will be used by step 7.
+These scripts will create a file containing the phase of all heterozygous variants in the sample. After running this script on data from all individuals in the cohort, aggregate all the output files into one directory. Make sure that the directory does not contain any other files. This directory will be used by step 7.
 
 **7. Postprocess allele-specific analysis results and perform splice junction to variant association using proximal haplotype-informative variants**
 
-To generate final allele-specific splice junction results, run ```postprocess_as_sj_usage_results.py``` using the results from steps 4 and 6. You will also need the splice junction count quantifications and splice junction to gene mappings produced by ```make_splice_junction_usage_matrix.counts.py``` from the [Quantification of splice junction usage](https://github.com/Xinglab/BDB_paper/tree/main/sj_quant) analysis. Lastly, this script will find heterozygous haplotype-informative variants, which we define as heterozygous variants that are found within RNA-seq reads and can be used to phase the RNA-seq reads, that are within a certain distance from the allele-specific splice junctions and report those variants one per row. Therefore, an allele-specific junction in a particular sample may appear in multiple rows of the output file if there are multiple associated variants in that sample. These variants can be considered "potentially causal" for the allele-specific usage of that splice junction in that sample.
+To generate final allele-specific splice junction results, run ```postprocess_as_sj_usage_results.phased.py``` or ```postprocess_as_sj_usage_results.unphased.py``` using the results from steps 4 and 6. You will also need the splice junction count quantifications and splice junction to gene mappings produced by ```make_splice_junction_usage_matrix.counts.py``` from the [Quantification of splice junction usage](https://github.com/Xinglab/BDB_paper/tree/main/sj_quant) analysis. 
+
+Depending on whether you want to used phased heterozygous variants only or all heterozygous variants regardless of phase, run ```postprocess_as_sj_usage_results.phased.py``` or ```postprocess_as_sj_usage_results.unphased.py```. These scripts will find heterozygous variants (phased or unphased) that are within a certain distance from the allele-specific splice junctions and report those variants one per row. Therefore, an allele-specific junction in a particular sample may appear in multiple rows of the output file if there are multiple associated variants in that sample.
 
 The output of this file contains statistics for all splice junctions tested across cohort samples, along with other information about the splice junction in each sample tested. 
 
-Here is the usage of this Python script:
+Here is the usage of these Python scripts:
 
 ```
-usage: postprocess_as_sj_usage_results.py [-h]
-                                          -d /path/to/directory/with/as/splice/junctions/test/results
-                                          -v /path/to/directory/with/sample/het/variants
-                                          --sj_to_gene /path/to/sj/to/gene/file
-                                          --sj_counts /path/to/sj/usage/counts
-                                          -o /path/to/output/tsv
-                                          [-fdr_thresh FDR_THRESHOLD]
-                                          [-phasing_rate_thresh PHASING_RATE_THRESHOLD]
-                                          [-mutation_window MUTATION_WINDOW]
+usage: postprocess_as_sj_usage_results.phased.py [-h]
+                                                 -d /path/to/directory/with/as/splice/junctions/test/results
+                                                 -v /path/to/directory/with/sample/het/variants
+                                                 --sj_to_gene /path/to/sj/to/gene/file
+                                                 --sj_counts /path/to/sj/usage/counts
+                                                 -o /path/to/output/tsv
+                                                 [-fdr_thresh FDR_THRESHOLD]
+                                                 [-phasing_rate_thresh PHASING_RATE_THRESHOLD]
+                                                 [-mutation_window MUTATION_WINDOW]
 
 Postprocess the results generated by
-find_allele_specific_splice_junction_usages.py. Namely, determines
-significant allele-specific splice junction usages, associated variants
-with each significant result, and associated genes with each splice
-junction.
+find_allele_specific_splice_junction_usages.py. Namely, determines significant
+allele-specific splice junction usages, associated variants with each
+significant result, and associated genes with each splice junction.
+
+options:
+  -h, --help            show this help message and exit
+  -d /path/to/directory/with/as/splice/junctions/test/results
+                        Directory containing all files generated by
+                        find_allele_specific_splice_junction_usages.py
+  -v /path/to/directory/with/sample/het/variants
+                        Directory containing all files generated by
+                        get_variants_for_AS_analysis.phased.py
+  --sj_to_gene /path/to/sj/to/gene/file
+                        Path of splice junction to gene file generated by
+                        make_splice_junction_usage_matrix.counts.py
+  --sj_counts /path/to/sj/usage/counts
+                        Path of patient splice junction counts tsv file
+                        generated by
+                        make_splice_junction_usage_matrix.counts.py
+  -o /path/to/output/tsv
+                        Path to output tsv file
+  -fdr_thresh FDR_THRESHOLD
+                        FDR threshold to consider an event as statistically
+                        significant (default: 0.05)
+  -phasing_rate_thresh PHASING_RATE_THRESHOLD
+                        Phasing rate threshold to consider an event (default:
+                        0.70)
+  -mutation_window MUTATION_WINDOW
+                        Window around each end of a splice junction to look
+                        for causative splice distrupting variants (default:
+                        300)
+
+```
+
+```
+usage: postprocess_as_sj_usage_results.unphased.py [-h]
+                                                   -d /path/to/directory/with/as/splice/junctions/test/results
+                                                   -v /path/to/directory/with/sample/het/variants
+                                                   --sj_to_gene /path/to/sj/to/gene/file
+                                                   --sj_counts /path/to/sj/usage/counts
+                                                   -o /path/to/output/tsv
+                                                   [-fdr_thresh FDR_THRESHOLD]
+                                                   [-phasing_rate_thresh PHASING_RATE_THRESHOLD]
+                                                   [-mutation_window MUTATION_WINDOW]
 
 options:
   -h, --help            show this help message and exit
@@ -256,30 +326,30 @@ options:
                         get_variants_for_AS_analysis.py
   --sj_to_gene /path/to/sj/to/gene/file
                         Path of splice junction to gene file generated by
-                        make_splice_junction_usage_matrix.counts.py
+                        quantify_splice_junction_usage.beta_binomial.py
   --sj_counts /path/to/sj/usage/counts
                         Path of patient splice junction counts tsv file
                         generated by
-                        make_splice_junction_usage_matrix.counts.py
+                        quantify_splice_junction_usage.beta_binomial.py
   -o /path/to/output/tsv
                         Path to output tsv file
   -fdr_thresh FDR_THRESHOLD
-                        FDR threshold to consider an event as
-                        statistically significant (default: 0.05)
+                        FDR threshold to consider an event as statistically
+                        significant (default: 0.05)
   -phasing_rate_thresh PHASING_RATE_THRESHOLD
-                        Phasing rate threshold to consider an event
-                        (default: 0.70)
+                        Phasing rate threshold to consider an event (default:
+                        0.70)
   -mutation_window MUTATION_WINDOW
-                        Window around each end of a splice junction to
-                        look for causative splice distrupting variants
-                        (default: 300)
+                        Window around each end of a splice junction to look
+                        for causative splice distrupting variants (default:
+                        300)
 ```
 
 **8. Get all haplotype-informative variants for significant allele-specific splice junctions**
 
 Another way to associate allele-specific splice junctions with haplotype-informative variants is to associate an allele-specific splice junction in a sample with all haplotype-informative variants found in reads used to call that allele-specific splice junction in that sample without considering how proximal the variant is to the allele-specific splice junction. To do this, we need to first find all haplotype-informative variants for all signficient allele-specific splice junctions.
 
-To do so, run the ```get_haplotype_informative_snps.py``` script to get haplotype-informative variants for each allele-specific splice junction. This script runs one haplotype and one sample at a time. You will need phased lrRNA-seq bams created by step 2 of this workflow (specifically, you need the output of ```phase_reads.sh```). You will also need the list of heterogyzous variants from step 6 of this workflow (specifically, you need the output of ```get_variants_for_AS_analysis.py```). Lastly, you will need ASAS results generated by step 7 of this workflow (specifically, you need the output of ```postprocess_as_sj_usage_results.py```). 
+To do so, run the ```get_haplotype_informative_snps.py``` script to get haplotype-informative variants for each allele-specific splice junction. This script runs one haplotype and one sample at a time. You will need phased lrRNA-seq bams created by step 2 of this workflow (specifically, you need the output of ```phase_reads.sh```). You will also need the list of heterogyzous variants from step 6 of this workflow (specifically, you need the output of ```get_variants_for_AS_analysis.phased.py```). Lastly, you will need ASAS results generated by step 7 of this workflow (specifically, you need the output of ```postprocess_as_sj_usage_results.phased.py```). 
 
 You will also need the human genome reference fasta file.
 
@@ -309,10 +379,10 @@ options:
                         HAP2)
   -as_sj_results /path/to/allele/specific/splicing/analysis/file
                         Output file generated by
-                        postprocess_as_sj_usage_results.py
+                        postprocess_as_sj_usage_results.phased.py
   -het_variants /path/to/sample/het/variants/file
                         List of all heterozygous variants for the sample,
-                        output by get_variants_for_AS_analysis.py
+                        output by get_variants_for_AS_analysis.phased.py
   -f /path/to/human/genome/reference/FASTA
                         Human genome reference FASTA file
   -m M                  Minimum MAPQ score for read alignments
@@ -350,7 +420,7 @@ The output file contains (sample, splice junction, haplotype informative SNP) tu
 
 **10. Associate allele-specific splice junctions to haplotype-informative variants**
 
-Run ```associate_as_sjs_to_haplotype_informative_variants.py``` to associate haplotype-informative variants to the allele-specific splice junctions output file output by step 7 of this workflow (specifically, by ```postprocess_as_sj_usage_results.py```). Importantly, this script associates an allele-specific splice junction to all haplotype-informative variants, regardless of how far they are from the splice junction. To run this, you will need to output of ```postprocess_as_sj_usage_results.py``` and the output file generated by the previous step.
+Run ```associate_as_sjs_to_haplotype_informative_variants.py``` to associate haplotype-informative variants to the allele-specific splice junctions output file output by step 7 of this workflow (specifically, by ```postprocess_as_sj_usage_results.py```). Importantly, this script associates an allele-specific splice junction to all haplotype-informative variants, regardless of how far they are from the splice junction. To run this, you will need to output of ```postprocess_as_sj_usage_results.phased.py``` and the output file generated by the previous step.
 
 Here is the usage of this Python script:
 
@@ -365,7 +435,7 @@ options:
   -h, --help            show this help message and exit
   -as_sj_results /path/to/allele/specific/splicing/analysis/file
                         Output file generated by
-                        postprocess_as_sj_usage_results.py
+                        postprocess_as_sj_usage_results.phased.py
   -snps /path/to/sample/het/variants/file
                         List of all haplotype-informative heterozygous
                         variants, output by
@@ -374,4 +444,4 @@ options:
                         File to write results to
 ```
 
-The output file is similiar to that of ```postprocess_as_sj_usage_results.py```, but with all haplotype-informative variants associated, one per row.
+The output file is similiar to that of ```postprocess_as_sj_usage_results.phased.py```, but with all haplotype-informative variants associated, one per row.
