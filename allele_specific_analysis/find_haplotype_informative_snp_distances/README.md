@@ -30,7 +30,7 @@ Run the ```get_haplotype_informative_snp_distances.py``` script to get haplotype
 
 You will also need the human genome reference fasta file.
 
-This script will create a tsv output file. Each row represents a read used to call the allele specific junction in that row's sample. For that read, the closest heterozygou exonic SNP and the exonic distance between that SNP and the allele specific junction will be recorded. See column names of the output file for more details. 
+This script will create a tsv output file. Each row represents a read used to call the allele specific junction in that row's sample. For that read, the closest heterozygous exonic SNP and the exonic distance between that SNP and the allele specific junction will be recorded. See column names of the output file for more details. 
 
 Here is the usage of this Python script:
 
