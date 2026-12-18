@@ -214,11 +214,15 @@ def main():
             next_exon = exons[i + 1]
             next_exon_chrom = next_exon[0]
             next_exon_start = next_exon[1]
+            next_exon_end = next_exon[2]
 
             assert current_exon_chrom == next_exon_chrom
 
-            # Get the sj associated with these two exons
-            sj = (current_exon_chrom, current_exon_end + 1, next_exon_start - 1, strand)
+            if strand == '-' and current_exon_end + 1 > next_exon_start - 1:
+                sj = (current_exon_chrom, next_exon_end + 1, current_exon_start - 1, strand)
+            else:
+                # Get the sj associated with these two exons
+                sj = (current_exon_chrom, current_exon_end + 1, next_exon_start - 1, strand)
 
             if sj in all_sjs:
                 gene = transcript_to_gene[transcript]
